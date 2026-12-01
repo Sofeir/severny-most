@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Северный мост: первый экран, варианты</title>
+<meta name="description" content="Сервисный центр «Северный мост» в Екатеринбурге: ремонт телефонов, ноутбуков, планшетов и компьютеров. Макет первого экрана, три варианта стиля.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Макет первого экрана «Северного моста», версия 1 (01.12.2026).
+   Три варианта на одной странице: A светлый (Roomify), B синяя панель (RIDGELINE), C компактный (VANTA).
+   Переключатель внизу слева, ссылка с #a / #b / #c открывает нужный вариант. */
+:root{
+  --ink:#0E1726; --ink-2:#4A5568; --ink-3:#5F6B7E; --line:rgba(14,23,38,.08);
+  --bg:#F6F8FC;
+  --blue-50:#F0F6FF; --blue-100:#E3EEFD; --blue-200:#BDD8FB; --blue-300:#8DBCF7;
+  --blue-500:#1F7AF0; --blue-600:#1668D6; --blue-700:#1257B5; --blue-800:#0F4A9C; --blue-900:#0A3270;
+  --red:#D6202A; --red-soft:#E9646B; --gold:#C9A24B;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --fd:'Manrope',system-ui,sans-serif; --ft:'Manrope',system-ui,sans-serif;
+  --h1-track:-.035em;
+}
+body[data-v="b"]{--fd:'Unbounded',system-ui,sans-serif; --h1-track:-.02em}
+body[data-v="c"]{--fd:'Onest',system-ui,sans-serif; --ft:'Onest',system-ui,sans-serif; --h1-track:-.03em}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--ft);color:var(--ink);background:var(--bg);font-size:16px;line-height:24px;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+:focus-visible{outline:2px solid var(--blue-500);outline-offset:3px;border-radius:8px}
+
+/* текстовые стили */
+.heading-1{font-family:var(--fd);font-size:60px;line-height:60px;font-weight:600;letter-spacing:var(--h1-track);text-wrap:balance}
+body[data-v="b"] .heading-1{font-size:48px;line-height:48px}
+.heading-6{font-family:var(--fd);font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.title-3{font-size:16px;line-height:24px;font-weight:500}
+.title-4{font-size:14px;line-height:20px;font-weight:500}
+.body-3{font-size:16px;line-height:24px;font-weight:400;text-wrap:pretty}
+.body-2{font-size:18px;line-height:28px;font-weight:400;text-wrap:pretty}
+.body-5{font-size:14px;line-height:20px;font-weight:500}
+.body-6{font-size:14px;line-height:20px;font-weight:400}
+.caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.caption-4{font-size:12px;line-height:16px;font-weight:500}
+.button-md{font-size:16px;line-height:24px;font-weight:600}
+.button-sm{font-size:14px;line-height:20px;font-weight:600}
+
+/* стекло: светлое поверх светлого фона с цветными пятнами */
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.46));
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 24px 60px -28px rgba(15,74,156,.38),0 2px 6px -2px rgba(15,74,156,.08)}
+/* стекло на синем (рецепт Travelux) */
+.glass-d{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.2),0 24px 60px -24px rgba(4,20,52,.6)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:rgba(255,255,255,.94)} .glass-d{background:rgba(16,60,130,.92)}
+}
+
+/* живой фон: мягкие пятна, двигается только transform */
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+.aura i,.panel-aura i{position:absolute;border-radius:50%;display:block}
+.aura .b1{width:70vmax;height:70vmax;left:-18vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(141,188,247,.75),rgba(141,188,247,0));animation:drift1 26s var(--ease) infinite alternate}
+.aura .b2{width:60vmax;height:60vmax;right:-20vmax;top:-12vmax;background:radial-gradient(closest-side,rgba(206,196,255,.7),rgba(206,196,255,0));animation:drift2 31s var(--ease) infinite alternate}
+.aura .b3{width:55vmax;height:55vmax;left:22vw;bottom:-34vmax;background:radial-gradient(closest-side,rgba(255,196,190,.62),rgba(255,196,190,0));animation:drift3 23s var(--ease) infinite alternate}
+@keyframes drift1{to{transform:translate3d(14vmax,10vmax,0) scale(1.12)}}
+@keyframes drift2{to{transform:translate3d(-16vmax,14vmax,0) scale(.9)}}
+@keyframes drift3{to{transform:translate3d(-12vmax,-12vmax,0) scale(1.15)}}
+
+/* шапка */
+.nav{position:fixed;z-index:30;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:24px;
+  padding:8px 8px 8px 16px;border-radius:9999px;width:max-content;max-width:calc(100vw - 32px)}
+.nav .logo img{height:32px;width:auto}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{display:block;padding:8px 12px;border-radius:9999px;color:var(--ink-2);transition:background-color .3s var(--ease),color .3s var(--ease)}
+.nav ul a:hover{background:rgba(22,104,214,.08);color:var(--ink)}
+.nav ul a[aria-current]{color:var(--ink);background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(14,23,38,.06)}
+.nav .tel{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9999px;background:var(--ink);color:#fff;transition:transform .3s var(--ease),background-color .3s var(--ease)}
+.nav .tel:hover{background:var(--blue-800)} .nav .tel:active{transform:scale(.98)}
+.nav .tel svg{width:16px;height:16px}
+.burger{display:none;width:40px;height:40px;border-radius:9999px;background:var(--ink);position:relative}
+.burger i{position:absolute;left:12px;width:16px;height:2px;border-radius:2px;background:#fff;transition:transform .5s var(--ease),opacity .3s var(--ease)}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:19px}.burger i:nth-child(3){top:23px}
+body.menu .burger i:nth-child(1){transform:translateY(4px) rotate(45deg)}
+body.menu .burger i:nth-child(2){opacity:0;transform:scaleX(.2)}
+body.menu .burger i:nth-child(3){transform:translateY(-4px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:25;padding:96px 24px 32px;display:flex;flex-direction:column;gap:8px;
+  background:rgba(246,248,252,.9);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);
+  opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s linear .5s}
+body.menu .mnav{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+.mnav a{font-family:var(--fd);font-size:30px;line-height:36px;font-weight:600;padding:12px 0;border-bottom:1px solid var(--line);
+  opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+body.menu .mnav a{opacity:1;transform:none}
+body.menu .mnav a:nth-child(2){transition-delay:60ms} body.menu .mnav a:nth-child(3){transition-delay:120ms}
+body.menu .mnav a:nth-child(4){transition-delay:180ms} body.menu .mnav a:nth-child(5){transition-delay:240ms}
+
+/* общие кусочки */
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hero{display:none;position:relative}
+body[data-v="a"] .hero-a, body[data-v="b"] .hero-b, body[data-v="c"] .hero-c{display:block}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 8px;border-radius:9999px;background:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(14,23,38,.05);color:var(--ink-2)}
+.tag .dot{width:8px;height:8px;border-radius:50%;background:var(--red-soft);box-shadow:0 0 0 4px rgba(233,100,107,.16)}
+.grad{background:linear-gradient(90deg,#0E1726,#5A6880);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad .soft{color:var(--blue-600);-webkit-text-fill-color:var(--blue-600)}
+.cta{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 24px;border-radius:9999px;background:var(--blue-600);color:#fff;
+  box-shadow:0 12px 32px -12px rgba(22,104,214,.7),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .3s var(--ease),background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.cta:hover{background:var(--blue-700);transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(22,104,214,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.cta:active{transform:scale(.98)}
+.cta .arr{width:40px;height:40px;border-radius:9999px;background:#fff;color:var(--blue-600);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.cta:hover .arr{transform:translateX(4px)}
+.cta .arr svg{width:16px;height:16px}
+.ctarow{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.phone-link{display:inline-flex;flex-direction:column;color:var(--ink-2)}
+.phone-link b{color:var(--ink);font-weight:600;transition:color .3s var(--ease)}
+.phone-link:hover b{color:var(--blue-600)}
+.facts{display:flex;gap:32px;flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--fd);font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em}
+.facts span{color:var(--ink-3)}
+.ph{display:inline-block;padding:0 8px;border:1px dashed var(--ink-3);border-radius:6px;color:var(--ink-3)}
+
+/* ===== A: светлый, Roomify ===== */
+.hero-a .wrap{min-height:100svh;display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;padding-top:120px;padding-bottom:64px}
+.hero-a .copy{display:flex;flex-direction:column;gap:24px;max-width:680px}
+.hero-a .copy p{max-width:520px;color:var(--ink-2)}
+.hero-a .copy .ctarow{margin-top:8px}
+.hero-a .facts{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.status{position:relative;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:24px}
+.status .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.status .top small{color:var(--ink-3);display:block;margin-bottom:4px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;background:var(--blue-50);color:var(--blue-700);white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--blue-500);position:relative}
+.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--blue-500);animation:ping 1.8s var(--ease) infinite}
+@keyframes ping{from{transform:scale(1);opacity:.6}to{transform:scale(3);opacity:0}}
+.steps{list-style:none;display:flex;flex-direction:column;position:relative}
+.steps li{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:start;padding:12px 0;position:relative}
+.steps li+li{border-top:1px solid var(--line)}
+.steps .mk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--blue-600);color:#fff}
+.steps .mk svg{width:12px;height:12px}
+.steps li.now .mk{background:#fff;box-shadow:inset 0 0 0 2px var(--blue-600)}
+.steps li.now .mk::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue-600)}
+.steps li.next .mk{background:transparent;box-shadow:inset 0 0 0 2px var(--blue-200)}
+.steps li.next{color:var(--ink-3)}
+.steps em{font-style:normal;color:var(--ink-3)}
+.steps .bar{height:4px;border-radius:9999px;background:var(--blue-100);margin-top:8px;overflow:hidden}
+.steps .bar b{display:block;height:100%;width:62%;border-radius:inherit;background:linear-gradient(90deg,var(--blue-500),var(--blue-300));transform-origin:left;animation:fill 2.4s var(--ease) .9s both}
+@keyframes fill{from{transform:scaleX(0)}}
+.status .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9)}
+.status .foot span{color:var(--ink-2)}
+.status .foot a{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9999px;background:var(--ink);color:#fff;transition:background-color .3s var(--ease),transform .3s var(--ease)}
+.status .foot a:hover{background:var(--blue-800)} .status .foot a:active{transform:scale(.98)}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:9999px}
+.chip .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.chip .ic svg{width:16px;height:16px}
+.chip-g{left:-40px;bottom:-24px}
+.chip-g .ic{background:#FBF5E6;color:var(--gold)}
+.chip-d{right:-24px;top:-24px}
+.chip-d .ic{background:var(--blue-50);color:var(--blue-600)}
+.caption-under{margin-top:16px;color:var(--ink-3);text-align:center}
+
+/* ===== B: синяя панель, RIDGELINE ===== */
+.hero-b{padding:16px}
+.panel{position:relative;min-height:calc(100svh - 32px);border-radius:24px;overflow:hidden;background:var(--blue-800);color:#fff;isolation:isolate}
+.panel-aura{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.panel-aura .p1{width:70vmax;height:70vmax;left:-20vmax;top:-34vmax;background:radial-gradient(closest-side,rgba(31,122,240,.95),rgba(31,122,240,0));animation:drift1 24s var(--ease) infinite alternate}
+.panel-aura .p2{width:58vmax;height:58vmax;right:-22vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(120,110,255,.55),rgba(120,110,255,0));animation:drift2 29s var(--ease) infinite alternate}
+.panel-aura .p3{width:40vmax;height:40vmax;left:38%;top:30%;background:radial-gradient(closest-side,rgba(233,100,107,.32),rgba(233,100,107,0));animation:drift3 21s var(--ease) infinite alternate}
+.panel-aura .p4{width:60vmax;height:60vmax;left:-10vmax;bottom:-40vmax;background:radial-gradient(closest-side,rgba(6,28,70,.8),rgba(6,28,70,0));animation:drift2 33s var(--ease) infinite alternate-reverse}
+.panel .wrap{min-height:calc(100svh - 32px);display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end;padding-top:128px;padding-bottom:48px}
+.hero-b .copy{display:flex;flex-direction:column;gap:24px;max-width:680px;padding-bottom:16px}
+.hero-b .tag{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.86);box-shadow:none}
+.hero-b .grad{background-image:linear-gradient(90deg,#FFFFFF,#BDD8FB)}
+.hero-b .copy p{color:rgba(255,255,255,.78);max-width:520px}
+.hero-b .cta{background:#fff;color:var(--blue-800);box-shadow:0 12px 32px -12px rgba(0,0,0,.45)}
+.hero-b .cta:hover{background:var(--blue-50)}
+.hero-b .cta .arr{background:var(--blue-600);color:#fff}
+.hero-b .phone-link{color:rgba(255,255,255,.7)} .hero-b .phone-link b{color:#fff}
+.hero-b .phone-link:hover b{color:var(--blue-200)}
+.picker{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.picker h2{color:#fff}
+.pills{display:flex;gap:4px;padding:4px;border-radius:9999px;background:rgba(4,20,52,.32);border:1px solid rgba(255,255,255,.1);position:relative}
+.pills button{position:relative;z-index:1;flex:1;padding:8px 12px;border-radius:9999px;color:rgba(255,255,255,.72);transition:color .3s var(--ease)}
+.pills button[aria-selected="true"]{color:var(--blue-800)}
+.pills .thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:0;border-radius:9999px;background:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transition:transform .5s var(--ease),width .5s var(--ease)}
+.fixes{list-style:none;display:flex;flex-direction:column}
+.fixes a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px;border-top:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.92);transition:color .3s var(--ease),transform .5s var(--ease)}
+.fixes li:first-child a{border-top:0}
+.fixes a:hover{color:#fff;transform:translateX(4px)}
+.fixes a .go{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background-color .3s var(--ease)}
+.fixes a:hover .go{background:rgba(255,255,255,.22)}
+.fixes a .go svg{width:14px;height:14px}
+.fixes.swap{animation:swapin .6s var(--ease)}
+@keyframes swapin{from{opacity:0;transform:translateY(12px)}}
+.picker .note{color:rgba(255,255,255,.66)}
+.picker .note a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+.facts-b{display:flex;gap:8px;flex-wrap:wrap}
+.facts-b span{padding:4px 12px;border-radius:9999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.86)}
+
+/* ===== C: компактный, VANTA ===== */
+.hero-c .wrap{min-height:100svh;display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;padding-top:112px;padding-bottom:48px}
+.hero-c .heading-1{font-size:48px;line-height:48px}
+.hero-c .copy{display:flex;flex-direction:column;gap:24px;max-width:560px}
+.hero-c .copy p{color:var(--ink-2)}
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:12px}
+.tile{border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.t-call{grid-row:span 2;background:var(--blue-800);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:320px;
+  box-shadow:0 24px 60px -28px rgba(10,50,112,.7)}
+.t-call::before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-140px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,122,240,.9),rgba(31,122,240,0));animation:drift3 18s var(--ease) infinite alternate}
+.t-call > *{position:relative}
+.t-call small{color:rgba(255,255,255,.66)}
+.who{display:flex;align-items:center;gap:12px}
+.who .av{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center}
+.who .av img{width:32px;height:32px;filter:brightness(0) invert(1)}
+.t-call .num{font-family:var(--fd);font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.01em}
+.t-call .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:9999px;background:#fff;color:var(--blue-800);transition:background-color .3s var(--ease),transform .3s var(--ease)}
+.t-call .btn:hover{background:var(--blue-50)} .t-call .btn:active{transform:scale(.98)}
+.t-call .btn svg{width:16px;height:16px}
+.t-call .ph{border-color:rgba(255,255,255,.4);color:rgba(255,255,255,.66)}
+.t-stat{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:154px}
+.t-stat b{font-family:var(--fd);font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.03em}
+.t-stat b sup{font-size:14px;line-height:20px;letter-spacing:0;color:var(--ink-3);margin-left:4px;vertical-align:top}
+.t-stat span{color:var(--ink-2)}
+.t-stat .g{color:var(--gold)}
+.t-map{grid-column:span 2;padding:0;min-height:180px;display:grid;grid-template-columns:1fr auto;align-items:end;background:#EAF2FE}
+.t-map svg.sch{position:absolute;inset:0;width:100%;height:100%}
+.t-map .pin{position:absolute;left:58%;top:42%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #fff,0 8px 16px -4px rgba(214,32,42,.6)}
+.t-map .pin::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--red-soft);animation:ping 2.2s var(--ease) infinite}
+.t-map .addr{position:relative;margin:16px;padding:12px 16px;border-radius:16px;display:flex;flex-direction:column}
+.t-map .addr span{color:var(--ink-3)}
+.t-map .route{position:relative;margin:16px;display:flex;gap:8px}
+.t-map .route a{padding:8px 12px;border-radius:9999px;background:#fff;box-shadow:0 1px 2px rgba(14,23,38,.08);transition:background-color .3s var(--ease),transform .3s var(--ease)}
+.t-map .route a:hover{background:var(--blue-50)} .t-map .route a:active{transform:scale(.98)}
+
+/* кнопка «+» со стеклянным меню (Nucleo #014) */
+.fab{position:fixed;z-index:40;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;background:var(--blue-600);color:#fff;display:grid;place-items:center;
+  box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 12px 28px -8px rgba(22,104,214,.8);transition:transform .5s var(--ease),background-color .3s var(--ease)}
+.fab::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,122,240,.55),rgba(31,122,240,0));z-index:-1;animation:glow 3.2s var(--ease) infinite alternate}
+@keyframes glow{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.25)}}
+.fab:hover{background:var(--blue-700)} .fab:active{transform:scale(.96)}
+.fab svg{width:24px;height:24px;transition:transform .5s var(--ease)}
+body.fabopen .fab svg{transform:rotate(135deg)}
+.fabmenu{position:fixed;z-index:39;right:24px;bottom:96px;width:264px;border-radius:24px;padding:8px;
+  opacity:0;transform:translateY(16px) scale(.96);transform-origin:bottom right;visibility:hidden;
+  transition:opacity .3s var(--ease),transform .5s var(--ease),visibility 0s linear .5s}
+body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opacity .3s var(--ease),transform .5s var(--ease)}
+.fabmenu .hl{position:absolute;left:8px;right:8px;top:8px;height:56px;border-radius:16px;background:rgba(22,104,214,.1);opacity:0;transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.fabmenu a{position:relative;display:flex;align-items:center;gap:12px;height:56px;padding:0 12px;border-radius:16px}
+.fabmenu a .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#fff;color:var(--blue-600);box-shadow:0 1px 2px rgba(14,23,38,.08)}
+.fabmenu a .ic svg{width:16px;height:16px}
+.fabmenu a span{display:flex;flex-direction:column}
+.fabmenu a small{color:var(--ink-3)}
+
+/* переключатель вариантов (только для макета) */
+.switch{position:fixed;z-index:40;left:24px;bottom:24px;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px;border-radius:9999px}
+.switch > span{color:var(--ink-3);margin-right:8px}
+.switch button{padding:8px 12px;border-radius:9999px;color:var(--ink-2);transition:background-color .3s var(--ease),color .3s var(--ease)}
+.switch button i{font-style:normal}
+.switch button:hover{background:rgba(22,104,214,.08)}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* следующий блок: только показать уход первого экрана при прокрутке */
+.next{padding:96px 32px 160px}
+.next .card{max-width:1136px;margin:0 auto;border-radius:24px;padding:48px;display:flex;flex-direction:column;gap:12px}
+.next .card p{color:var(--ink-2);max-width:560px}
+
+/* появление: текст выплывает из размытия, стекло только поднимается и проявляется */
+.rv{opacity:0;translate:0 40px;filter:blur(12px);transition:opacity .9s var(--ease) var(--d,0ms),translate 1.1s var(--ease) var(--d,0ms),filter .9s var(--ease) var(--d,0ms)}
+.rv-g{opacity:0;translate:0 48px;scale:.97;transition:opacity 1s var(--ease) var(--d,0ms),translate 1.2s var(--ease) var(--d,0ms),scale 1.2s var(--ease) var(--d,0ms)}
+.in .rv,.in .rv-g{opacity:1;translate:0 0;filter:none;scale:1}
+
+@media (max-width:1024px){
+  .nav ul{display:none}
+  .hero-a .wrap,.panel .wrap,.hero-c .wrap{grid-template-columns:1fr;gap:48px}
+  .chip-g{left:16px} .chip-d{right:16px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .nav{gap:12px;padding:8px 8px 8px 12px;width:calc(100vw - 32px);justify-content:space-between}
+  .nav .logo img{height:28px}
+  .nav .tel span{display:none}
+  .burger{display:block}
+  .heading-1,body[data-v="b"] .heading-1,.hero-c .heading-1{font-size:36px;line-height:40px}
+  body[data-v="b"] .heading-1{font-size:30px;line-height:36px}
+  .body-2{font-size:16px;line-height:24px}
+  .hero-a .wrap{padding-top:104px;gap:64px}
+  .facts{gap:24px}
+  .facts b{font-size:20px;line-height:28px}
+  .chip-d{display:none}
+  .chip-g{left:16px;bottom:-20px}
+  .hero-b{padding:8px}
+  .panel,.panel .wrap{min-height:calc(100svh - 16px)}
+  .panel .wrap{padding-top:96px;padding-bottom:24px;gap:32px}
+  .picker{padding:16px}
+  .pills button{padding:8px 4px;font-size:12px;line-height:16px}
+  .hero-c .wrap{padding-top:96px;gap:32px}
+  .bento{grid-template-columns:1fr 1fr}
+  .t-call{grid-column:span 2;grid-row:auto;min-height:0}
+  .t-stat{min-height:0;padding:16px}
+  .t-stat b{font-size:30px;line-height:36px}
+  .t-map{grid-template-columns:1fr;min-height:240px}
+  .t-map .route{margin-top:0}
+  .switch{left:16px;bottom:16px} .switch button i{display:none} .switch button{padding:8px 16px}
+  .fab{right:16px;bottom:16px} .fabmenu{right:16px;bottom:88px}
+  .next{padding:64px 16px 120px} .next .card{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .aura i,.panel-aura i,.t-call::before,.fab::before,.live i::after,.t-map .pin::after,.steps .bar b{animation:none}
+  .rv,.rv-g{translate:none;filter:none;scale:1;transition:opacity .6s linear var(--d,0ms)}
+}
+</style>
+</head>
+<body data-v="a">
+<a class="skip" href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='16px';this.style.top='16px';this.style.zIndex=99" onblur="this.style.left='-9999px'">Перейти к содержанию</a>
+
+<div class="aura" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<header class="nav glass">
+  <a class="logo" href="#main" aria-label="Северный мост, на главную"><img src="logo-lockup.svg" alt="Северный мост, сервисный центр" width="155" height="32"></a>
+  <nav aria-label="Разделы"><ul class="title-4">
+    <li><a href="#main" aria-current="page">Главная</a></li>
+    <li><a href="#next">Ремонт</a></li>
+    <li><a href="#next">Цены</a></li>
+    <li><a href="#next">Отзывы</a></li>
+    <li><a href="#next">Контакты</a></li>
+  </ul></nav>
+  <a class="tel button-sm" href="tel:+73432222717"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222 158.4l-46.9-21a16 16 0 0 0-15.2 1.4l-25.1 16.7a76.6 76.6 0 0 1-34.8-34.6l16.6-25.4a16 16 0 0 0 1.3-15.1l-21-46.9A16 16 0 0 0 80.3 24 56 56 0 0 0 32 80c0 79.4 64.6 144 144 144a56 56 0 0 0 56-48.3 16 16 0 0 0-10-17.3z"/></svg><span>+7 343 222 27 17</span></a>
+  <button class="burger" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+<nav class="mnav" aria-label="Меню">
+  <a href="#main">Главная</a><a href="#next">Ремонт</a><a href="#next">Цены</a><a href="#next">Отзывы</a><a href="#next">Контакты</a>
+</nav>
+
+<main id="main">
+
+<!-- ===== Вариант A ===== -->
+<section class="hero hero-a" aria-label="Первый экран, вариант A">
+  <div class="wrap">
+    <div class="copy lift">
+      <span class="tag caption-4 rv"><span class="dot"></span>Сервисный центр в Екатеринбурге</span>
+      <h1 class="heading-1 grad rv">Чиним телефоны<br>и ноутбуки.<br><span class="soft">Цену знаете заранее.</span></h1>
+      <p class="body-2 rv">Бесплатная диагностика от 15 минут. Ремонт начинаем только после вашего согласия и берём деньги лишь за сделанную работу.</p>
+      <div class="ctarow rv">
+        <a class="cta button-md" href="#next">Записаться на диагностику<span class="arr"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.7 133.7l-72 72a8 8 0 0 1-11.4-11.4L196.7 136H40a8 8 0 0 1 0-16h156.7l-58.4-58.3a8 8 0 0 1 11.4-11.4l72 72a8 8 0 0 1 0 11.4z"/></svg></span></a>
+        <a class="phone-link body-6" href="tel:+73432222717">или позвоните<b class="title-3">+7 343 222 27 17</b></a>
+      </div>
+      <div class="facts rv">
+        <div><b>0 ₽</b><span class="body-6">диагностика</span></div>
+        <div><b>от 15 мин</b><span class="body-6">на проверку</span></div>
+        <div><b>до 365 дней</b><span class="body-6">гарантия</span></div>
+      </div>
+    </div>
+    <div class="lift-g">
+      <div class="status glass rv-g">
+        <div class="top">
+          <div><small class="caption-4">Заявка 2417</small><div class="heading-6">iPhone 13, замена дисплея</div></div>
+          <span class="live caption-4"><i></i>В работе</span>
+        </div>
+        <ol class="steps body-5">
+          <li><span class="mk"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232.5 76.5l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 0 1 17-17L96 179l119.5-119.5a12 12 0 0 1 17 17z"/></svg></span><span>Принят в сервисе</span><em class="caption-5">10:42</em></li>
+          <li><span class="mk"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232.5 76.5l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 0 1 17-17L96 179l119.5-119.5a12 12 0 0 1 17 17z"/></svg></span><span>Диагностика: причина найдена</span><em class="caption-5">10:58</em></li>
+          <li><span class="mk"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232.5 76.5l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 0 1 17-17L96 179l119.5-119.5a12 12 0 0 1 17 17z"/></svg></span><span>Цена согласована с вами</span><em class="caption-5">11:03</em></li>
+          <li class="now"><span class="mk"></span><span>Ремонт<div class="bar"><b></b></div></span><em class="caption-5">сейчас</em></li>
+          <li class="next"><span class="mk"></span><span>Готов к выдаче</span><em class="caption-5">сегодня</em></li>
+        </ol>
+        <div class="foot">
+          <span class="body-6">Вопрос по ремонту?</span>
+          <a class="button-sm" href="tel:+73432222717">Позвонить мастеру</a>
+        </div>
+        <span class="chip glass chip-g body-5"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208 40H48a16 16 0 0 0-16 16v56c0 52.7 25.5 84.6 46.9 102.1 23 18.9 45.9 25.3 46.9 25.6a8 8 0 0 0 4.2 0c1-.3 23.9-6.7 46.9-25.6C198.5 196.6 224 164.7 224 112V56a16 16 0 0 0-16-16zm-34.3 69.7l-56 56a8 8 0 0 1-11.4 0l-24-24a8 8 0 0 1 11.4-11.4L112 148.7l50.3-50.4a8 8 0 0 1 11.4 11.4z"/></svg></span>Гарантия до 365 дней</span>
+        <span class="chip glass chip-d body-5"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 24a104 104 0 1 0 104 104A104.1 104.1 0 0 0 128 24zm56 112h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 0 16z"/></svg></span>Проверка от 15 минут</span>
+      </div>
+      <p class="caption-under caption-4 rv">Пример: так клиент видит ремонт в личном кабинете</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Вариант B ===== -->
+<section class="hero hero-b" aria-label="Первый экран, вариант B">
+  <div class="panel">
+    <div class="panel-aura" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i></div>
+    <div class="wrap">
+      <div class="copy lift">
+        <span class="tag caption-4 rv"><span class="dot"></span>Телефоны, ноутбуки, планшеты, компьютеры</span>
+        <h1 class="heading-1 grad rv">Найдём поломку бесплатно. Ремонт только с&nbsp;вашего согласия.</h1>
+        <p class="body-2 rv">Сервисный центр «Северный мост» в Екатеринбурге. Проверка от 15 минут, гарантия на работу до 365 дней.</p>
+        <div class="ctarow rv">
+          <a class="cta button-md" href="#next">Записаться на диагностику<span class="arr"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.7 133.7l-72 72a8 8 0 0 1-11.4-11.4L196.7 136H40a8 8 0 0 1 0-16h156.7l-58.4-58.3a8 8 0 0 1 11.4-11.4l72 72a8 8 0 0 1 0 11.4z"/></svg></span></a>
+          <a class="phone-link body-6" href="tel:+73432222717">или позвоните<b class="title-3">+7 343 222 27 17</b></a>
+        </div>
+      </div>
+      <div class="lift-g">
+        <div class="picker glass-d rv-g">
+          <h2 class="heading-6">Что чаще всего чиним</h2>
+          <div class="pills button-sm" role="tablist" aria-label="Тип техники">
+            <span class="thumb" aria-hidden="true"></span>
+            <button role="tab" aria-selected="true" data-k="phone">Телефон</button>
+            <button role="tab" aria-selected="false" data-k="laptop">Ноутбук</button>
+            <button role="tab" aria-selected="false" data-k="tablet">Планшет</button>
+            <button role="tab" aria-selected="false" data-k="pc">Компьютер</button>
+          </div>
+          <ul class="fixes title-3" role="tabpanel"></ul>
+          <div class="facts-b caption-4"><span>Диагностика 0 ₽</span><span>Курьер бесплатно</span><span>Гарантия до 365 дней</span></div>
+          <p class="note body-6">Нет вашей поломки в списке? <a href="tel:+73432222717">Опишите её по телефону</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Вариант C ===== -->
+<section class="hero hero-c" aria-label="Первый экран, вариант C">
+  <div class="wrap">
+    <div class="copy lift">
+      <span class="tag caption-4 rv"><span class="dot"></span>Северный мост, Екатеринбург</span>
+      <h1 class="heading-1 grad rv">Телефон, ноутбук, планшет. <span class="soft">Починим с&nbsp;гарантией до&nbsp;года.</span></h1>
+      <p class="body-2 rv">Диагностика бесплатно и от 15 минут. Цену называем до ремонта, работу начинаем после вашего «да».</p>
+      <div class="ctarow rv">
+        <a class="cta button-md" href="#next">Записаться на диагностику<span class="arr"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.7 133.7l-72 72a8 8 0 0 1-11.4-11.4L196.7 136H40a8 8 0 0 1 0-16h156.7l-58.4-58.3a8 8 0 0 1 11.4-11.4l72 72a8 8 0 0 1 0 11.4z"/></svg></span></a>
+      </div>
+    </div>
+    <div class="bento lift-g">
+      <div class="tile t-call rv-g">
+        <div>
+          <small class="caption-4">Сейчас отвечает</small>
+          <div class="who" style="margin-top:12px"><span class="av"><img src="logo-mark.svg" alt=""></span><div><div class="title-3">Приёмка сервиса</div><div class="caption-4" style="color:rgba(255,255,255,.66)">часы работы: <span class="ph">уточнить</span></div></div></div>
+        </div>
+        <div>
+          <div class="num">+7 343 222 27 17</div>
+          <div class="body-6" style="color:rgba(255,255,255,.66)">+7 908 900 05 87</div>
+        </div>
+        <a class="btn button-sm" href="tel:+73432222717"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222 158.4l-46.9-21a16 16 0 0 0-15.2 1.4l-25.1 16.7a76.6 76.6 0 0 1-34.8-34.6l16.6-25.4a16 16 0 0 0 1.3-15.1l-21-46.9A16 16 0 0 0 80.3 24 56 56 0 0 0 32 80c0 79.4 64.6 144 144 144a56 56 0 0 0 56-48.3 16 16 0 0 0-10-17.3z"/></svg>Позвонить</a>
+      </div>
+      <div class="tile t-stat glass rv-g"><b>0 ₽</b><span class="body-6">диагностика, от 15 минут</span></div>
+      <div class="tile t-stat glass rv-g"><b>365<sup>дней</sup></b><span class="body-6">гарантия на работу<span class="g"> ✦</span></span></div>
+      <div class="tile t-map rv-g">
+        <svg class="sch" viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-linecap="round">
+            <path d="M-20 170 C 120 150, 220 190, 360 140 S 560 90, 640 110" stroke-width="14"/>
+            <path d="M120 -20 C 150 60, 170 120, 210 260" stroke-width="10"/>
+            <path d="M420 -20 C 380 60, 360 120, 330 260" stroke-width="10"/>
+            <path d="M-20 60 C 140 80, 300 50, 640 40" stroke-width="6"/>
+          </g>
+          <g fill="#D6E6FC"><rect x="230" y="60" width="90" height="56" rx="8"/><rect x="440" y="140" width="110" height="70" rx="8"/><rect x="20" y="90" width="80" height="50" rx="8"/></g>
+        </svg>
+        <span class="pin" aria-hidden="true"></span>
+        <div class="addr glass"><b class="title-3">ул. Героев России, 2</b><span class="caption-4">1 этаж, рядом с «Сетелинк»</span></div>
+        <div class="route button-sm">
+          <a href="https://yandex.ru/maps/?text=%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%93%D0%B5%D1%80%D0%BE%D0%B5%D0%B2%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%202" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/ekaterinburg/search/%D0%93%D0%B5%D1%80%D0%BE%D0%B5%D0%B2%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%202" target="_blank" rel="noopener">2ГИС</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next" id="next" aria-label="Следующий блок">
+  <div class="card glass">
+    <span class="caption-3" style="color:var(--blue-600)">Следующий блок</span>
+    <h2 class="heading-6">«Что чиним» и цены появятся здесь после выбора варианта</h2>
+    <p class="body-6">Этот блок нужен только для проверки: прокрутите вниз, чтобы увидеть, как первый экран уходит вверх.</p>
+  </div>
+</section>
+</main>
+
+<button class="fab" aria-label="Быстрые действия" aria-expanded="false" aria-controls="fabmenu"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228 128a12 12 0 0 1-12 12h-76v76a12 12 0 0 1-24 0v-76H40a12 12 0 0 1 0-24h76V40a12 12 0 0 1 24 0v76h76a12 12 0 0 1 12 12z"/></svg></button>
+<div class="fabmenu glass" id="fabmenu">
+  <span class="hl" aria-hidden="true"></span>
+  <a href="tel:+73432222717"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M222 158.4l-46.9-21a16 16 0 0 0-15.2 1.4l-25.1 16.7a76.6 76.6 0 0 1-34.8-34.6l16.6-25.4a16 16 0 0 0 1.3-15.1l-21-46.9A16 16 0 0 0 80.3 24 56 56 0 0 0 32 80c0 79.4 64.6 144 144 144a56 56 0 0 0 56-48.3 16 16 0 0 0-10-17.3z"/></svg></span><span><b class="title-4">Позвонить</b><small class="caption-5">+7 343 222 27 17</small></span></a>
+  <a href="#next"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16zm0 48H48V48h24v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24z"/></svg></span><span><b class="title-4">Записаться</b><small class="caption-5">на бесплатную диагностику</small></span></a>
+  <a href="#next"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.2 83.4 134.6a8 8 0 0 0 9.2 0C136 236.2 216 179.3 216 104a88.1 88.1 0 0 0-88-88zm0 56a32 32 0 1 1-32 32 32 32 0 0 1 32-32z"/></svg></span><span><b class="title-4">Как добраться</b><small class="caption-5">Героев России, 2</small></span></a>
+  <a href="#next"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128 24a104 104 0 1 0 104 104A104.1 104.1 0 0 0 128 24zm56 112h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 0 16z"/></svg></span><span><b class="title-4">Статус ремонта</b><small class="caption-5">по номеру заявки</small></span></a>
+</div>
+
+<div class="switch glass" role="group" aria-label="Вариант макета">
+  <span class="caption-4">Вариант</span>
+  <button class="button-sm" data-v="a" aria-pressed="true">A<i> светлый</i></button>
+  <button class="button-sm" data-v="b" aria-pressed="false">B<i> синий</i></button>
+  <button class="button-sm" data-v="c" aria-pressed="false">C<i> компактный</i></button>
+</div>
+
+<script>
+(function(){
+  const B=document.body, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sm=x=>{x=Math.min(Math.max(x,0),1);return x*x*(3-2*x);};
+
+  /* появление выбранного варианта: элементы по очереди, шаг 90 мс */
+  const play=sec=>{
+    sec.classList.remove('in');
+    [...sec.querySelectorAll('.rv,.rv-g')].forEach((el,i)=>el.style.setProperty('--d',(120+i*90)+'ms'));
+    void sec.offsetWidth;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>sec.classList.add('in')));
+  };
+  const btns=[...document.querySelectorAll('.switch button')];
+  const setV=v=>{
+    if(!/^[abc]$/.test(v)) v='a';
+    B.dataset.v=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+    history.replaceState(null,'','#'+v);
+    window.scrollTo(0,0); if(window.snLenis) window.snLenis.scrollTo(0,{immediate:true});
+    play(document.querySelector('.hero-'+v)); meas(); placeThumb();
+  };
+  btns.forEach(b=>b.addEventListener('click',()=>setV(b.dataset.v)));
+
+  /* мобильное меню */
+  const bur=document.querySelector('.burger');
+  bur.addEventListener('click',()=>{const o=B.classList.toggle('menu');bur.setAttribute('aria-expanded',o);bur.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню');});
+  document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>{B.classList.remove('menu');bur.setAttribute('aria-expanded',false);}));
+
+  /* кнопка «+»: стеклянное меню, подсветка едет к пункту под курсором */
+  const fab=document.querySelector('.fab'), fm=document.getElementById('fabmenu'), hl=fm.querySelector('.hl');
+  const items=[...fm.querySelectorAll('a')];
+  const setFab=o=>{B.classList.toggle('fabopen',o);fab.setAttribute('aria-expanded',o);if(!o)hl.style.opacity=0;};
+  fab.addEventListener('click',()=>setFab(!B.classList.contains('fabopen')));
+  items.forEach((a,i)=>{
+    const go=()=>{hl.style.transform=`translateY(${i*56}px)`;hl.style.opacity=1;};
+    a.addEventListener('mouseenter',go); a.addEventListener('focus',go); a.addEventListener('click',()=>setFab(false));
+  });
+  fm.addEventListener('mouseleave',()=>hl.style.opacity=0);
+  addEventListener('keydown',e=>{if(e.key==='Escape'){setFab(false);B.classList.remove('menu');}});
+  addEventListener('pointerdown',e=>{if(B.classList.contains('fabopen')&&!fm.contains(e.target)&&!fab.contains(e.target))setFab(false);});
+
+  /* вариант B: переключатель «Телефон / Ноутбук / …» */
+  const FIX={
+    phone:['Замена экрана','Замена аккумулятора','Не заряжается, разъём','После попадания воды'],
+    laptop:['Не включается','Греется и шумит','Замена матрицы','Клавиатура после залития'],
+    tablet:['Разбито стекло','Не заряжается','Замена аккумулятора','Не ловит сеть'],
+    pc:['Не запускается','Тормозит и зависает','Установка системы','Замена деталей']
+  };
+  const arrow='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.7 133.7l-72 72a8 8 0 0 1-11.4-11.4L196.7 136H40a8 8 0 0 1 0-16h156.7l-58.4-58.3a8 8 0 0 1 11.4-11.4l72 72a8 8 0 0 1 0 11.4z"/></svg>';
+  const pills=document.querySelector('.pills'), thumb=pills.querySelector('.thumb'), tabs=[...pills.querySelectorAll('button')], list=document.querySelector('.fixes');
+  const fill=k=>{list.innerHTML=FIX[k].map(t=>`<li><a href="#next">${t}<span class="go">${arrow}</span></a></li>`).join('');
+    list.classList.remove('swap'); void list.offsetWidth; list.classList.add('swap');};
+  function placeThumb(){const t=tabs.find(b=>b.getAttribute('aria-selected')==='true'); if(!t||!t.offsetWidth) return;
+    thumb.style.width=t.offsetWidth+'px'; thumb.style.transform=`translateX(${t.offsetLeft}px)`;}
+  tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));placeThumb();fill(b.dataset.k);}));
+  fill('phone');
+
+  /* прокрутка как в Travelux: плавное колесо (Lenis), первый экран уходит вверх,
+     текст в лёгкое размытие, стекло без фильтра. Размеры читаем только при resize. */
+  if(!reduce) import('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs').then(({default:Lenis})=>{
+    const l=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1}); window.snLenis=l;
+    const f=t=>{l.raf(t);requestAnimationFrame(f);}; requestAnimationFrame(f);
+  }).catch(()=>{});
+  let heroH=1, H=innerHeight, nextTop=1, its=[];
+  const next=document.querySelector('.next .card');
+  function meas(){
+    const sec=document.querySelector('.hero-'+B.dataset.v);
+    heroH=Math.max(sec.offsetHeight,1); H=innerHeight;
+    /* offsetTop не учитывает translate, поэтому позиция верная даже посреди анимации */
+    const docTop=el=>{let t=0;for(;el;el=el.offsetParent)t+=el.offsetTop;return t;};
+    nextTop=docTop(next);
+    /* каждый блок гаснет, когда его верх уходит под шапку: на телефоне колонки идут друг под другом */
+    const ex=(el,a,b)=>{const t=docTop(el)-96,h=Math.max(el.offsetHeight,1);return y=>1-sm(((y-t)/h-a)/(b-a));};
+    const lc=sec.querySelector('.lift'), lg=sec.querySelector('.lift-g');
+    its=[{el:lc,dy:-80,blur:reduce?0:10,v:ex(lc,.05,.75),k:-1},
+         {el:lg,dy:-50,blur:0,v:ex(lg,.1,.85),k:-1},
+         {el:next,dy:80,blur:0,v:y=>sm(((H-(nextTop-y))/H-.1)/.5),k:-1}];
+    run();
+  }
+  function run(){
+    const y=scrollY;
+    for(const it of its){ if(!it.el) continue;
+      const v=Math.round(it.v(y)*1000)/1000; if(v===it.k) continue; it.k=v;
+      const s=it.el.style,u=1-v;
+      s.opacity=v===1?'':v; s.translate=v===1||reduce?'':`0 ${(u*it.dy).toFixed(1)}px`;
+      s.filter=it.blur&&u>.004?`blur(${(u*it.blur).toFixed(2)}px)`:'';
+    }
+  }
+  addEventListener('scroll',run,{passive:true});
+  addEventListener('resize',()=>{meas();placeThumb();});
+  if(document.fonts) document.fonts.ready.then(()=>{meas();placeThumb();});
+
+  setV((location.hash||'#a').slice(1));
+})();
+</script>
+</body>
+</html>
