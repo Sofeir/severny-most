@@ -261,6 +261,35 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 .steps em{font-style:normal;color:var(--ink-3)}
 .nf{padding:0.75rem 1rem;border-radius:1rem;background:var(--blue-50);color:var(--ink-2)}
 
+/* блок «Ремонт»: переключатель техники и панель с частыми работами и ценами */
+.heading-3{font-size:2.25rem;line-height:2.5rem;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.remont{padding-top:6rem;scroll-margin-top:5rem}
+.remont .wrap{display:flex;flex-direction:column;gap:2rem}
+.r-head{display:flex;flex-direction:column;gap:0.75rem;max-width:42.5rem}
+.r-head p{color:var(--ink-2)}
+.tabs{position:relative;align-self:flex-start;max-width:100%;display:flex;gap:0.25rem;padding:0.5rem;border-radius:624.938rem;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;z-index:1;flex:none;padding:0.5rem 1rem;border-radius:624.938rem;color:var(--ink-2);white-space:nowrap;transition:color .3s var(--ease)}
+.tabs button:hover,.tabs button[aria-selected="true"]{color:var(--ink)}
+.tabs button:focus-visible{outline-offset:-2px;border-radius:624.938rem}
+.tsh{position:absolute;left:0;top:0.5rem;bottom:0.5rem;width:0;border-radius:624.938rem;background:#fff;
+  box-shadow:0 1px 2px rgba(14,23,38,.06),0 0.25rem 0.75rem -0.375rem rgba(15,74,156,.25);pointer-events:none;transition:transform .6s var(--ease),width .6s var(--ease)}
+.tsh.cold{transition:none}
+.r-panel{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;padding:2rem;border-radius:1.5rem}
+.r-panel.swap{animation:swap .5s var(--ease)}
+.r-about{display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+.r-about p{color:var(--ink-2)}
+.r-about dl{display:flex;flex-direction:column;gap:0.25rem}
+.r-about dt{color:var(--ink-3)}
+.r-about .cta{margin-top:auto}
+.plist{list-style:none;display:flex;flex-direction:column}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:0.75rem 0}
+.plist li+li{border-top:1px solid var(--line)}
+.plist b{font-weight:600;white-space:nowrap;color:var(--ink)}
+.plist b.q{font-weight:400;color:var(--ink-3)}
+.r-empty{display:flex;flex-direction:column;justify-content:center;gap:0.5rem;padding:1.5rem;border-radius:1rem;background:rgba(240,246,255,.7);color:var(--ink-2)}
+.r-note{color:var(--ink-3);grid-column:1/-1}
+
 /* следующий блок (заглушка) */
 .next{padding:6rem 2rem 10rem;scroll-margin-top:6rem}
 .next .card{max-width:71rem;margin:0 auto;border-radius:1.5rem;padding:3rem;display:flex;flex-direction:column;gap:0.75rem}
@@ -277,6 +306,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   .tel-l .n{display:none}
   .burger{display:block}
   .hero .wrap{grid-template-columns:1fr;gap:3rem}
+  .r-panel{grid-template-columns:1fr;gap:2rem}
 }
 @media (max-width:640px){
   .wrap{padding:0 1rem}
@@ -294,13 +324,18 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   .t-stat{min-height:0;padding:1rem}
   .t-stat b{font-size:1.875rem;line-height:2.25rem}
   .fab{right:1rem;bottom:1rem} .fabmenu{right:1rem;bottom:5.5rem}
+  .heading-3{font-size:1.875rem;line-height:2.25rem}
+  .remont{padding-top:4rem}
+  .tabs{align-self:stretch}
+  .r-panel{padding:1.25rem}
+  .plist li{gap:1rem}
   .next{padding:4rem 1rem 7.5rem} .next .card{padding:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){
   .aura i,.t-form::before,.fab::before,.dot::after{animation:none}
   .rv,.rv-g{translate:none;filter:none;scale:1;transition:opacity .6s linear var(--d,0ms)}
-  .dlg[open],.other,.opts.back-in{animation:none}
-  .shtorka{transition-duration:.35s}
+  .dlg[open],.other,.opts.back-in,.r-panel.swap{animation:none}
+  .shtorka,.tsh{transition-duration:.35s}
 }
 </style>
 </head>
@@ -337,7 +372,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
       <h1 class="heading-1 grad rv">Ремонт техники в&nbsp;Екатеринбурге. <span class="soft">С&nbsp;гарантией до&nbsp;года.</span></h1>
       <p class="body-2 rv">Заявка за минуту, без звонков. Диагностика бесплатно, цену знаете до начала ремонта.</p>
       <a class="cta button-md rv" href="#zayavka" data-go="form">Оставить заявку<span class="arr"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.7 133.7l-72 72a8 8 0 0 1-11.4-11.4L196.7 136H40a8 8 0 0 1 0-16h156.7l-58.4-58.3a8 8 0 0 1 11.4-11.4l72 72a8 8 0 0 1 0 11.4z"/></svg></span></a>
-      <div class="kinds rv" id="remont" role="group" aria-labelledby="k-title">
+      <div class="kinds rv" role="group" aria-labelledby="k-title">
         <span class="caption-4" id="k-title">Что ремонтируем</span>
         <div class="caption-4">
           <button type="button" data-k="Телефон">Телефоны</button><button type="button" data-k="Ноутбук">Ноутбуки</button><button type="button" data-k="Компьютер">Компьютеры и моноблоки</button>
@@ -389,6 +424,18 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
       <div class="tile t-stat glass rv-g"><b>0 ₽</b><span class="body-6">диагностика, от 15 минут</span></div>
       <div class="tile t-stat glass rv-g"><b>365<sup>дней</sup></b><span class="body-6">гарантия на работу<span class="g"> ✦</span></span></div>
     </div>
+  </div>
+</section>
+
+<section class="remont" id="remont" aria-labelledby="r-title">
+  <div class="wrap">
+    <div class="r-head">
+      <span class="tag caption-4 rv">Ремонт</span>
+      <h2 class="heading-3 rv" id="r-title">Что чиним и&nbsp;сколько это стоит</h2>
+      <p class="body-2 rv">Выберите технику: покажем частые работы и&nbsp;цены. Диагностика бесплатно.</p>
+    </div>
+    <div class="tabs glass title-4 rv" role="tablist" aria-label="Техника"><span class="tsh cold" aria-hidden="true"></span></div>
+    <div class="r-panel glass rv-g" role="tabpanel" tabindex="-1"></div>
   </div>
 </section>
 
@@ -471,12 +518,72 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   oIn.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); showOther(false,true); } });
 
   /* пилюли «что ремонтируем» выбирают технику в заявке */
-  $$('.kinds button').forEach(b=>b.addEventListener('click',()=>{
-    const k=b.dataset.k;
-    if(k==='Другое'){ form.querySelector('input[value="Другое"]').checked=true; showOther(true,false); oIn.value=b.dataset.o||''; }
+  const pickKind=(k,o)=>{
+    if(k==='Другое'){ form.querySelector('input[value="Другое"]').checked=true; showOther(true,false); oIn.value=o||''; }
     else { prevKind=k; if(!other.hidden) showOther(false,false); else form.querySelector(`input[name=kind][value="${k}"]`).checked=true; }
-    focusForm();
-  }));
+    focusForm(); };
+  $$('.kinds button').forEach(b=>b.addEventListener('click',()=>pickKind(b.dataset.k,b.dataset.o)));
+
+  /* блок «Ремонт». REM: единственное место, где лежат работы и цены (его же потом возьмёт блок «Цены»).
+     Цены со старого сайта (решение 26.11: пока старые), Семен должен подтвердить. Нет цены: «после диагностики». */
+  const REM=[
+    {tab:'Телефоны',k:'Телефон',gen:'телефона',lead:'Меняем экраны, стёкла, аккумуляторы и разъёмы, спасаем телефоны после воды, восстанавливаем прошивку.',
+     dt:'Бренды',dd:'Samsung, Apple, Sony, Lenovo, Asus, Nokia, LG, Meizu, ZTE и другие',
+     rows:[['Замена дисплея'],['Замена стекла (тачскрина)'],['Замена аккумулятора'],['Замена разъёма зарядки'],['Замена камеры'],['Замена динамика или микрофона'],['Восстановление после воды'],['Обновление и восстановление прошивки']]},
+    {tab:'Ноутбуки',k:'Ноутбук',gen:'ноутбука',lead:'Чистим от пыли, меняем матрицы и разъёмы, чиним платы и цепи питания, спасаем после жидкости.',
+     dt:'Бренды',dd:'MacBook, Lenovo, Asus, Acer, HP, Dell, MSI, Samsung, Sony, Toshiba',
+     rows:[['Чистка от пыли с заменой термопасты','1000 ₽'],['Чистка платы после жидкости','500 ₽'],['Замена матрицы','800 ₽'],['Ремонт или замена разъёмов питания, USB, LAN, аудио','1000 ₽'],['Перепрошивка BIOS','1000 ₽'],['Корпусной ремонт','1000 ₽'],['Ремонт цепей питания','2000 ₽'],['Замена видеочипа','от 2000 ₽'],['Замена северного и южного моста','3000 ₽']]},
+    {tab:'Компьютеры',k:'Компьютер',gen:'компьютера',lead:'Системные блоки, моноблоки и мониторы. Настраиваем систему, лечим от вирусов, сохраняем данные.',
+     dt:'Что берём',dd:'Системные блоки, моноблоки, мониторы',
+     rows:[['Чистка системного блока с заменой термопасты'],['Замена лампы подсветки монитора','от 1500 ₽'],['Замена матрицы монитора','800 ₽'],['Настройка системы с сохранением данных'],['Лечение вирусов и снятие баннера'],['Сброс пароля в системе'],['Установка и продление антивируса']]},
+    {tab:'Планшеты',k:'Планшет',gen:'планшета',lead:'Меняем тачскрины, разъёмы и кнопки, чиним цепи питания, восстанавливаем после воды.',
+     dt:'Бренды',dd:'Samsung, Apple, Microsoft, Asus, Acer, Sony, Dell, DNS и другие',
+     rows:[['Диагностика и обслуживание после воды','1100 ₽'],['Замена тачскрина'],['Замена разъёма питания'],['Замена кнопки включения'],['Замена шлейфа матрицы'],['Ремонт цепи питания'],['Настройка системы и перепрошивка']]},
+    {tab:'Apple',k:'Другое',o:'Техника Apple',gen:'техники Apple',lead:'iPhone, iPad и MacBook: экраны, аккумуляторы, разъёмы, ремонт после воды.',
+     dt:'Что берём',dd:'iPhone, iPad, MacBook',
+     rows:[['iPhone: замена дисплея'],['iPhone: замена аккумулятора'],['iPhone: замена разъёма зарядки'],['iPhone: восстановление после воды'],['iPad: замена дисплея'],['iPad: замена разъёма зарядки'],['MacBook: чистка после жидкости']]},
+    {tab:'Принтеры и МФУ',k:'Принтер',gen:'принтера',lead:'Заправляем картриджи, чиним принтеры и МФУ, меняем изношенные детали, проводим обслуживание.',
+     dt:'Картриджи',dd:'HP, Canon, Kyocera, Samsung, Xerox',
+     rows:[['Заправка картриджа','от 250 ₽'],['Ремонт принтера','от 200 ₽'],['Ремонт МФУ','от 200 ₽'],['Техническое обслуживание','от 500 ₽'],['Замена фотобарабана, магнитного вала, ролика заряда','от 150 ₽']]},
+    {tab:'Бытовая техника',k:'Другое',o:'Бытовая техника',gen:'бытовой техники',lead:'Стиральные машины, холодильники и другая техника для дома.',
+     dt:'Что берём',dd:'Стиральные машины, холодильники, другая бытовая техника',
+     rows:[['Стиральная машина: извлечение посторонних предметов','от 700 ₽'],['Стиральная машина: ремонт 1 категории','500 ₽'],['Стиральная машина: ремонт 2 категории','1100 ₽'],['Стиральная машина: ремонт 3 категории','от 1500 ₽'],['Ремонт холодильника']]},
+    {tab:'Телевизоры',k:'Другое',o:'Телевизор',gen:'телевизора',lead:'Телевизоры с любой диагональю.',rows:[]}
+  ];
+  const tabs=$('.tabs'), tsh=tabs.querySelector('.tsh'), rp=$('.r-panel'), arrSvg=$('.cta .arr').innerHTML;
+  REM.forEach((d,i)=>tabs.insertAdjacentHTML('beforeend',`<button type="button" role="tab" id="rt${i}" aria-selected="false" tabindex="-1">${d.tab}</button>`));
+  const tBtns=$$('.tabs [role=tab]');
+  let rCur=-1;
+  const placeTsh=()=>{const b=tBtns[rCur]; if(!b||!b.offsetWidth) return; tsh.style.width=b.offsetWidth+'px'; tsh.style.transform=`translateX(${b.offsetLeft}px)`;};
+  const rList=d=>d.rows.length?`<ul class="plist body-5">${d.rows.map(([n,p])=>`<li><span>${n}</span><b${p?'':' class="q"'}>${p?p.replace(' ₽','&nbsp;₽'):'после диагностики'}</b></li>`).join('')}</ul>`
+    :`<div class="r-empty"><span class="title-3" style="color:var(--ink)">Список работ и цены готовим</span><span class="body-6">Опишите поломку в заявке. Мастер скажет, возьмёмся ли и сколько это будет стоить.</span></div>`;
+  function showTab(i,focus){
+    if(i===rCur) return; const first=rCur<0; rCur=i; const d=REM[i];
+    tBtns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i); b.tabIndex=j===i?0:-1;});
+    rp.setAttribute('aria-labelledby','rt'+i);
+    rp.innerHTML=`<div class="r-about"><h3 class="heading-6">Ремонт ${d.gen}</h3><p class="body-6">${d.lead}</p>`
+      +(d.dt?`<dl class="body-6"><dt class="caption-4">${d.dt}</dt><dd>${d.dd}</dd></dl>`:'')
+      +`<button type="button" class="cta button-md">Заявка на ремонт<span class="arr">${arrSvg}</span></button></div>`
+      +rList(d)+`<p class="r-note caption-5">Точную сумму мастер назовёт после бесплатной диагностики. Ремонт начинаем только после вашего согласия.</p>`;
+    rp.querySelector('.cta').addEventListener('click',()=>pickKind(d.k,d.o));
+    if(!first){ rp.classList.remove('swap'); void rp.offsetWidth; rp.classList.add('swap'); }
+    placeTsh();
+    const b=tBtns[i]; tabs.scrollTo({left:b.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2,behavior:reduce||first?'auto':'smooth'});
+    if(focus) b.focus();
+  }
+  tBtns.forEach((b,i)=>b.addEventListener('click',()=>showTab(i)));
+  tabs.addEventListener('keydown',e=>{ const n=tBtns.length, m={ArrowRight:1,ArrowLeft:-1}[e.key];
+    if(m){ e.preventDefault(); showTab((rCur+m+n)%n,true); }
+    else if(e.key==='Home'||e.key==='End'){ e.preventDefault(); showTab(e.key==='Home'?0:n-1,true); } });
+  showTab(0);
+  addEventListener('resize',placeTsh);
+  document.fonts.ready.then(()=>{ placeTsh(); requestAnimationFrame(()=>tsh.classList.remove('cold')); });
+
+  /* блоки ниже первого экрана появляются один раз, когда доходят до экрана */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
+    e.target.querySelectorAll('.rv,.rv-g').forEach((el,i)=>el.style.setProperty('--d',(i*90)+'ms'));
+    e.target.classList.add('in'); io.unobserve(e.target); }),{rootMargin:'0px 0px -15% 0px'});
+  io.observe($('.remont'));
 
   /* мобильное меню */
   const bur=$('.burger');
