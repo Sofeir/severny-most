@@ -368,6 +368,17 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 .next .card{max-width:71rem;margin:0 auto;border-radius:1.5rem;padding:3rem;display:flex;flex-direction:column;gap:0.75rem}
 .next .card p{color:var(--ink-2);max-width:46rem}
 .next .card a{color:var(--blue-600)}
+.next .card summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;border-radius:1rem;transition:color .3s var(--ease)}
+.next .card summary::-webkit-details-marker{display:none}
+.next .card summary:hover{color:var(--blue-600)}
+.next .card summary:focus-visible{outline:2px solid var(--blue-500);outline-offset:0.5rem}
+.next .card summary .pt{display:flex;flex-direction:column;gap:0.75rem}
+.next .card summary::after{content:"";flex:none;width:2rem;height:2rem;background:currentColor;transition:transform .5s var(--ease);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.next .card[open] summary::after{transform:rotate(180deg)}
+.next .card[open] .pol{animation:fIn .5s var(--ease)}
+.pd{color:var(--blue-600);margin-top:0.75rem}
 .pol{display:flex;flex-direction:column;gap:0.75rem;margin-top:1.5rem}
 .pol h3{margin-top:0.75rem}
 .pol p{text-wrap:pretty}
@@ -586,10 +597,11 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 </section>
 
 <section class="next" id="policy" aria-labelledby="pol-title">
-  <div class="card glass">
-    <span class="caption-4" style="color:var(--blue-600)">Редакция от 2&nbsp;декабря 2026</span>
-    <h2 class="heading-3" id="pol-title">Политика конфиденциальности</h2>
-    <p class="body-2">Здесь написано, какие данные мы просим на&nbsp;сайте, зачем они нужны и&nbsp;как вы можете ими распоряжаться.</p>
+  <details class="card glass">
+    <summary>
+      <span class="pt"><h2 class="heading-3" id="pol-title">Политика конфиденциальности</h2>
+      <p class="body-2">Здесь написано, какие данные мы просим на&nbsp;сайте, зачем они нужны и&nbsp;как вы можете ими распоряжаться.</p></span>
+    </summary>
     <div class="pol">
       <h3 class="title-1">1. Кто обрабатывает данные</h3>
       <p class="body-3">Оператор данных: <mark class="ph">{{полное наименование, ИНН и&nbsp;ОГРН юридического лица или ИП}}</mark>, сервисный центр «Северный мост», Екатеринбург, ул.&nbsp;Героев России, 2, 4&nbsp;этаж, офис&nbsp;8б. По&nbsp;любым вопросам о&nbsp;данных пишите на&nbsp;<a href="mailto:it-smost@mail.ru">it-smost@mail.ru</a> или звоните по&nbsp;<a href="tel:+73432222717">+7 343 222 27 17</a>.</p>
@@ -611,8 +623,9 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
       <p class="body-3">Карта в&nbsp;блоке «Как нас найти» принадлежит Яндексу, а&nbsp;шрифты загружаются с&nbsp;серверов Google. Когда страница их&nbsp;загружает, эти компании получают технические данные вашего браузера, например адрес&nbsp;IP, и&nbsp;обрабатывают их&nbsp;по&nbsp;своим правилам. Данные из&nbsp;вашей заявки мы им не&nbsp;передаём.</p>
       <h3 class="title-1">10. Изменения</h3>
       <p class="body-3">Если мы изменим политику, новая редакция появится на&nbsp;этой странице с&nbsp;новой датой.</p>
+      <p class="caption-4 pd">Редакция от 2&nbsp;декабря 2026</p>
     </div>
-  </div>
+  </details>
 </section>
 </main>
 
@@ -660,7 +673,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     setTimeout(()=>{const f=form.querySelector('[name=what]'); if(f&&!form.querySelector('.done:not([hidden])')) f.focus({preventScroll:true});},700); };
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     const id=a.getAttribute('href'); if(id==='#') return; e.preventDefault();
-    closeAll(); if(a.dataset.go==='form') focusForm(); else goTo(id==='#main'?document.body:$(id));
+    closeAll(); if(id==='#policy'){ $('.next .card').open=true; window.snLenis&&snLenis.resize(); } if(a.dataset.go==='form') focusForm(); else goTo(id==='#main'?document.body:$(id));
   }));
 
   /* шторка в шапке: при нажатии сразу едет к пункту, при прокрутке следует за разделом */
@@ -898,6 +911,8 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   }).catch(()=>{});
   /* первая буква текстовых полей заявки всегда заглавная */
   $$('#zayavka input[name=other],#zayavka input[name=what],#zayavka input[name=name]').forEach(i=>i.addEventListener('input',()=>{ const v=i.value, f=v.charAt(0).toUpperCase(); if(v && f!==v.charAt(0)){ const s=i.selectionStart, e=i.selectionEnd; i.value=f+v.slice(1); i.setSelectionRange(s,e); } }));
+  /* политика свёрнута; при раскрытии подъезжаем, чтобы текст был виден, а не ниже экрана */
+  { const pc=$('.next .card'); pc.querySelector('summary').addEventListener('click',()=>{ if(!pc.open && window.snLenis) setTimeout(()=>{ snLenis.resize(); snLenis.scrollTo(pc,{offset:-120,duration:.8}); },60); }); }
   { const km=$('.k-map'); km.addEventListener('click',()=>km.classList.add('on')); km.addEventListener('mouseleave',()=>km.classList.remove('on')); addEventListener('pointerdown',e=>{ if(!km.contains(e.target)) km.classList.remove('on'); }); }
   let H=innerHeight, its=[];
   const docTop=el=>{let t=0;for(;el;el=el.offsetParent)t+=el.offsetTop;return t;};
