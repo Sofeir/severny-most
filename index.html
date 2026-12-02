@@ -671,21 +671,28 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   /* прокрутка как в Travelux: плавное колесо, первый экран мягко уходит вверх */
   /* без проверки reduce: у части людей в Windows отключены анимации, и колесо тогда прыгает ступеньками */
   import('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs').then(({default:Lenis})=>{
-    const l=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1}); window.snLenis=l;
-    const f=t=>{l.raf(t);requestAnimationFrame(f);}; requestAnimationFrame(f);
-    /* фиксация: колесо остановилось рядом с экраном-якорем впереди по ходу — мягко довести до него.
-       Назад не тянем, поэтому из якоря можно спокойно выйти. */
-    let last=0, dir=1, t=0, g0=null;
-    l.on('scroll',()=>{ const y=l.scroll; if(Math.abs(y-last)>.5) dir=y>last?1:-1; last=y;
-      if(g0===null) g0=y;
-      /* один жест колеса не пролетает якорь насквозь: упёрлись, пауза, и следующий жест идёт дальше */
-      if(!prog){ const s=Object.values(snaps).find(s=>dir>0?g0<s-2&&y>s:g0>s+2&&y<s);
-        if(s!==undefined){ prog=true; l.scrollTo(s,{duration:.5,lock:true}); } }
-      clearTimeout(t); t=setTimeout(()=>{ g0=null;
+    /* фиксация: проезд через якорь всегда останавливается на нём. Пока держится «упор» (hold), колесо глушим:
+       хвост инерции и продолжающийся жест не проскакивают дальше. Новый жест (пауза колеса 130 мс) выходит из якоря. */
+    let last=0, dir=1, t=0, hold=0, holdMax=0, lastW=0, gid=0, hid=-1, park=null;
+    const l=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1,
+      virtualScroll:({event})=>{ if(event.type!=='wheel') return true;
+        const n=performance.now(); if(n-lastW>=130) gid++; lastW=n;
+        if(n<hold||(gid===hid&&n<holdMax)){ event.preventDefault(); return false; }
+        prog=false; /* человек снова крутит: недоведённый «подтягивающий» ход больше не отключает якорь */
+        return true; }});
+    window.snLenis=l;    const f=t=>{l.raf(t);requestAnimationFrame(f);}; requestAnimationFrame(f);
+    l.on('scroll',()=>{ const y=l.scroll; if(Math.abs(y-last)>.5) dir=y>last?1:-1;
+      if(park!==null&&Math.abs(y-park)>40) park=null;
+      if(!prog){ const s=Object.values(snaps).find(s=>s>0&&s!==park&&(last<s&&y>=s||last>s&&y<=s));
+        if(s!==undefined){ const n=performance.now(); hold=n+500; holdMax=n+1600; hid=gid; prog=true; park=s; l.scrollTo(s,{duration:.5,lock:true}); } }
+      last=y;
+      clearTimeout(t); if(Math.abs(l.velocity)>=2) return; /* подтяжка к якорю начинается, когда ход замедлился, а не ждёт конца хвоста */
+      t=setTimeout(()=>{
+        const near=Object.values(snaps).find(s=>s>0&&Math.abs(l.scroll-s)<=4); if(near!==undefined) park=near; /* остановились на якоре: следующий жест уходит с него свободно */
         if(prog){ prog=false; return; }
         const Z=H*.35, c=Object.values(snaps).filter(s=>dir>0?s-y>2&&s-y<Z:y-s>2&&y-s<Z).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y))[0];
-        if(c!==undefined){ prog=true; l.scrollTo(c,{duration:.8}); }
-      },140); });
+        if(c!==undefined){ prog=true; park=c; l.scrollTo(c,{duration:.8}); }
+      },100); });
   }).catch(()=>{});
   let H=innerHeight, its=[];
   const docTop=el=>{let t=0;for(;el;el=el.offsetParent)t+=el.offsetTop;return t;};
