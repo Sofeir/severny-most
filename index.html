@@ -73,13 +73,13 @@ svg{display:block}
 @keyframes ping{from{transform:scale(1);opacity:.55}to{transform:scale(2.6);opacity:0}}
 
 /* шапка из трёх частей: логотип слева, разделы, справа телефон и заявка. Без чёрных кнопок */
-.nav{position:fixed;z-index:30;top:1rem;left:0;right:0;margin:0 auto;max-width:75rem;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;pointer-events:none}
+.nav{position:fixed;z-index:30;top:1.5rem;left:0;right:0;margin:0 auto;max-width:90rem;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;pointer-events:none}
 .nav > *{pointer-events:auto;display:flex;align-items:center}
 .nav .logo svg{height:3rem;width:auto}
-.links{height:3.5rem;padding:0.5rem;border-radius:624.938rem}
+.links{padding:0.25rem;border-radius:624.938rem}
 .act{gap:0.75rem}
 .nav ul{position:relative;display:flex;gap:0.25rem;list-style:none}
-.nav ul a{position:relative;z-index:1;display:block;padding:0.5rem 0.75rem;border-radius:624.938rem;color:var(--ink-2);transition:color .3s var(--ease)}
+.nav ul a{position:relative;z-index:1;display:block;padding:0.25rem 0.875rem;border-radius:624.938rem;color:var(--ink-2);transition:color .3s var(--ease)}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
 /* шторка: белая пилюля под активным разделом, плавно едет к выбранному пункту */
 .shtorka{position:absolute;left:0;top:0;height:100%;width:0;border-radius:624.938rem;background:rgba(255,255,255,.92);box-shadow:0 1px 2px rgba(14,23,38,.06),0 0.25rem 0.75rem -0.375rem rgba(15,74,156,.25);
@@ -113,7 +113,7 @@ body.menu .mnav a:nth-child(4){transition-delay:180ms} body.menu .mnav a:nth-chi
 body.menu .mnav a:nth-child(6){transition-delay:300ms}
 
 /* первый экран */
-.wrap{max-width:75rem;margin:0 auto;padding:0 2rem}
+.wrap{max-width:90rem;margin:0 auto;padding:0 2rem}
 .hero .wrap{min-height:100svh;display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center;padding-top:7rem;padding-bottom:3rem}
 .copy{display:flex;flex-direction:column;gap:1.5rem;max-width:35rem}
 .copy p{color:var(--ink-2)}
@@ -165,12 +165,12 @@ body.menu .mnav a:nth-child(6){transition-delay:300ms}
 .opts input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
 /* «Другое»: вместо пилюль появляется строка, куда пишут свою технику */
 .other{position:relative;animation:swap .5s var(--ease)}
-.other input{padding-right:3rem}
-.other .back{position:absolute;right:0.375rem;top:0.375rem;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;
-  transition:background-color .3s var(--ease)}
-.other .back:hover{background:rgba(255,255,255,.22)}
-.other .back:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.other .back svg{width:0.875rem;height:0.875rem}
+.other input{padding-right:2.5rem}
+.other .back{position:absolute;right:0.5rem;top:50%;translate:0 -50%;width:1.5rem;height:1.5rem;border-radius:0.5rem;display:grid;place-items:center;background:transparent;color:rgba(255,255,255,.7);
+  transition:background-color .3s var(--ease),color .3s var(--ease)}
+.other .back:hover{background:rgba(255,255,255,.16);color:#fff}
+.other .back:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.other .back svg{width:0.75rem;height:0.75rem}
 .opts.back-in{animation:swap .5s var(--ease)}
 @keyframes swap{from{opacity:0;transform:translateY(0.5rem)}}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
@@ -614,7 +614,15 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     eAg.textContent=agree.checked?'':'Нужно согласие на обработку данных';
     return t&&agree.checked;
   };
-  tel.addEventListener('blur',()=>{ if(tel.value.trim()) chk(); if(telOk(tel.value)) tel.value=fmt(tel.value); });
+  /* в поле сразу стоит +7, цифры дописываются по маске +7 902 123 45 67 */
+  const mask=(v,del)=>{ let d=digits(v); if(!d) return del?'':'+7 '; if(d[0]==='8') d='7'+d.slice(1); else if(d[0]!=='7') d='7'+d; d=d.slice(0,11);
+    const p=[d.slice(1,4),d.slice(4,7),d.slice(7,9),d.slice(9,11)].filter(Boolean); return '+7'+(p.length?' '+p.join(' '):' '); };
+  tel.addEventListener('focus',()=>{ if(!tel.value) tel.value='+7 '; });
+  tel.addEventListener('input',e=>{ const del=(e.inputType||'').startsWith('delete'), prev=tel._p||'';
+    let v=mask(tel.value,del);
+    if(del&&v===prev&&digits(v).length>1) v=mask(digits(v).slice(0,-1),del);   /* стёрли пробел: уберём и цифру перед ним */
+    tel.value=tel._p=v; });
+  tel.addEventListener('blur',()=>{ if(digits(tel.value).length<=1) tel.value=tel._p=''; if(tel.value.trim()) chk(); if(telOk(tel.value)) tel.value=fmt(tel.value); });
   agree.addEventListener('change',()=>{ if(eAg.textContent) chk(); });
   let seq=2417;
   form.addEventListener('submit',e=>{
