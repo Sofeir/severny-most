@@ -291,6 +291,24 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 .r-empty{display:flex;flex-direction:column;justify-content:center;gap:0.5rem;padding:1.5rem;border-radius:1rem;background:rgba(240,246,255,.7);color:var(--ink-2)}
 .r-note{color:var(--ink-3);grid-column:1/-1}
 
+/* блок «Цены»: весь прайс из тех же данных REM, с поиском */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ceny{padding-top:8rem;scroll-margin-top:5rem}
+.ceny .wrap{display:flex;flex-direction:column;gap:2rem}
+.c-head{display:flex;flex-direction:column;gap:0.75rem;max-width:42.5rem}
+.c-head p{color:var(--ink-2)}
+.c-find{align-self:flex-start;display:flex;align-items:center;gap:0.75rem;width:min(100%,26rem);padding:0.5rem 1rem;border-radius:624.938rem;color:var(--ink-3)}
+.c-find svg{width:1.25rem;height:1.25rem;flex:none}
+.c-find input{flex:1;min-width:0;border:0;background:none;outline:0;color:var(--ink);padding:0.25rem 0}
+.c-find input::placeholder{color:var(--ink-3)}
+.c-find:focus-within{outline:2px solid var(--blue-500);outline-offset:0.1875rem}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem;align-items:start}
+.c-card{display:flex;flex-direction:column;gap:0.5rem;padding:1.5rem;border-radius:1.5rem}
+.c-card h3{margin-bottom:0.25rem}
+.c-card[hidden],.c-card li[hidden],.c-card .r-empty[hidden],.c-none[hidden]{display:none}
+.c-none{padding:1rem 1.5rem;border-radius:1rem;background:rgba(240,246,255,.7);color:var(--ink-2)}
+.c-grid .r-empty{background:none;padding:0}
+
 /* следующий блок (заглушка) */
 .next{padding:6rem 2rem 10rem;scroll-margin-top:6rem}
 .next .card{max-width:71rem;margin:0 auto;border-radius:1.5rem;padding:3rem;display:flex;flex-direction:column;gap:0.75rem}
@@ -326,7 +344,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   .t-stat b{font-size:1.875rem;line-height:2.25rem}
   .fab{right:1rem;bottom:1rem} .fabmenu{right:1rem;bottom:5.5rem}
   .heading-3{font-size:1.875rem;line-height:2.25rem}
-  .remont{padding-top:4rem}
+  .remont{padding-top:4rem} .ceny{padding-top:5rem} .c-find{align-self:stretch;width:auto} .c-card{padding:1.25rem}
   .tabs{align-self:stretch}
   .r-panel{padding:1.25rem}
   .plist li{gap:1rem}
@@ -350,7 +368,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     <li class="shtorka cold" aria-hidden="true"></li>
     <li><a href="#main" aria-current="page">Главная</a></li>
     <li><a href="#remont">Ремонт</a></li>
-    <li><a href="#next">Цены</a></li>
+    <li><a href="#ceny">Цены</a></li>
     <li><a href="#next">Отзывы</a></li>
     <li><a href="#next">Контакты</a></li>
   </ul></nav>
@@ -361,7 +379,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   </div>
 </header>
 <nav class="mnav" aria-label="Меню">
-  <a href="#main">Главная</a><a href="#remont">Ремонт</a><a href="#next">Цены</a><a href="#next">Отзывы</a><a href="#next">Контакты</a>
+  <a href="#main">Главная</a><a href="#remont">Ремонт</a><a href="#ceny">Цены</a><a href="#next">Отзывы</a><a href="#next">Контакты</a>
   <a class="m-tel" href="tel:+73432222717">+7 343 222 27 17</a>
 </nav>
 
@@ -439,6 +457,19 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   </div>
 </section>
 
+<section class="ceny" id="ceny" aria-labelledby="c-title">
+  <div class="wrap">
+    <div class="c-head">
+      <h2 class="heading-3 rv" id="c-title">Все цены на&nbsp;одной странице</h2>
+      <p class="body-2 rv">Старые цены сервиса. Если работы нет в&nbsp;списке, назовём стоимость после бесплатной диагностики.</p>
+    </div>
+    <label class="c-find glass rv"><span class="sr">Найти работу</span><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" aria-hidden="true"><circle cx="112" cy="112" r="72"/><path d="M164 164l56 56"/></svg><input type="search" class="body-6" placeholder="Найти работу: например, «дисплей»" autocomplete="off"></label>
+    <div class="c-grid"></div>
+    <p class="c-none body-6" hidden>Такой работы в списке нет. Опишите поломку в заявке: мастер скажет, возьмёмся ли и сколько это будет стоить.</p>
+    <p class="r-note caption-5 rv">Точную сумму мастер назовёт после бесплатной диагностики. Ремонт начинаем только после вашего согласия.</p>
+  </div>
+</section>
+
 <section class="next" id="next" aria-label="Следующие блоки">
   <div class="card glass">
     <span class="caption-4" style="color:var(--blue-600)">Скоро здесь</span>
@@ -482,9 +513,9 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 
   /* плавный переход по якорям (через Lenis, если он загрузился) */
   /* экраны-«якоря»: сюда прокрутка доводится сама. Y считает meas(): 0 и заголовок «Ремонт» на 6.5rem от верха */
-  const snaps={main:0,remont:0}; let prog=false;
+  const snaps={main:0,remont:0,ceny:0}; let prog=false;
   const goTo=el=>{ if(!el) return; prog=true; setTimeout(()=>prog=false,1700);
-    const y=el===B?0:el.id==='remont'?snaps.remont:null;
+    const y=el===B?0:snaps[el.id]??null;
     if(window.snLenis) window.snLenis.scrollTo(y===null?el:y,{offset:y===null?-96:0,duration:1.2});
     else scrollTo({top:y===null?el.getBoundingClientRect().top+scrollY-96:y,behavior:'smooth'}); };
   const focusForm=()=>{ goTo(form);
@@ -497,7 +528,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 
   /* шторка в шапке: при нажатии сразу едет к пункту, при прокрутке следует за разделом */
   const sh=$('.shtorka'), navA=$$('.links a'), mA=$$('.mnav a[href^="#"]');
-  let curI=0, spyLock=0, remTop=0, nextTop=1e9;
+  let curI=0, spyLock=0, remTop=0, cenyTop=1e9, nextTop=1e9;
   const placeSh=()=>{const a=navA[curI]; if(!a.offsetWidth) return;
     sh.style.width=a.offsetWidth+'px'; sh.style.transform=`translateX(${a.offsetLeft}px)`;};
   const setActive=i=>{ if(i<0) return; curI=i;
@@ -505,7 +536,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     placeSh(); };
   [navA,mA].forEach(l=>l.forEach((a,i)=>a.addEventListener('click',()=>{ setActive(i); spyLock=Date.now()+1400; })));
   function spy(y){ if(Date.now()<spyLock) return;
-    const g=y+H*.5>=nextTop?'#next':y+H*.4>=remTop?'#remont':'#main';
+    const g=y+H*.5>=nextTop?'#next':y+H*.4>=cenyTop?'#ceny':y+H*.4>=remTop?'#remont':'#main';
     if(navA[curI].getAttribute('href')!==g) setActive(navA.findIndex(a=>a.getAttribute('href')===g)); }
 
   /* «Другое»: вместо пилюль строка ввода; крестик или Esc возвращают список */
@@ -587,7 +618,17 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
     e.target.querySelectorAll('.rv,.rv-g').forEach((el,i)=>el.style.setProperty('--d',(i*90)+'ms'));
     e.target.classList.add('in'); io.unobserve(e.target); }),{rootMargin:'0px 0px -15% 0px'});
-  io.observe($('.remont'));
+  io.observe($('.remont')); io.observe($('.ceny'));
+
+  /* блок «Цены»: те же REM, ничего не дублируем руками. Поиск прячет строки и карточки без совпадений */
+  const cg=$('.c-grid'), cNone=$('.c-none');
+  cg.innerHTML=REM.map(d=>`<section class="c-card glass rv-g"><h3 class="heading-6">${d.tab}</h3>${rList(d)}</section>`).join('');
+  const cCards=$$('.c-card'), cIn=$('.c-find input'), norm=s=>s.toLowerCase().replace(/ё/g,'е');
+  cIn.addEventListener('input',()=>{ let q=norm(cIn.value.trim()), any=0; if(q.length>5) q=q.slice(0,-1); /* «дисплей» находит «дисплея»: грубо отбрасываем окончание */
+    cCards.forEach((c,i)=>{ const hit=!q||norm(REM[i].tab).includes(q); let n=0;
+      c.querySelectorAll('li').forEach(li=>{ const ok=hit||norm(li.firstChild.textContent).includes(q); li.hidden=!ok; n+=ok; });
+      const e=c.querySelector('.r-empty'); if(e) e.hidden=!!q&&!hit; c.hidden=q?!(n||(e&&hit)):false; if(!c.hidden) any++; });
+    cNone.hidden=!!any; });
 
   /* мобильное меню */
   const bur=$('.burger');
@@ -697,8 +738,10 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   let H=innerHeight, its=[];
   const docTop=el=>{let t=0;for(;el;el=el.offsetParent)t+=el.offsetTop;return t;};
   function meas(){
-    H=innerHeight; remTop=docTop($('#remont')); nextTop=docTop($('#next'));
-    snaps.remont=Math.max(0,Math.round(docTop($('.r-head'))-6.5*parseFloat(getComputedStyle(document.documentElement).fontSize))); placeSh(); requestAnimationFrame(()=>sh.classList.remove('cold'));
+    H=innerHeight; remTop=docTop($('#remont')); cenyTop=docTop($('#ceny')); nextTop=docTop($('#next'));
+    const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+    snaps.remont=Math.max(0,Math.round(docTop($('.r-head'))-6.5*rem));
+    snaps.ceny=Math.max(0,Math.round(docTop($('.c-head'))-6.5*rem)); placeSh(); requestAnimationFrame(()=>sh.classList.remove('cold'));
     /* каждая плитка гаснет, когда её верх уходит под шапку; заявку не гасим, пока в ней фокус */
     const ex=(el,a,b)=>{const t=docTop(el)-96,h=Math.max(el.offsetHeight,1);return y=>1-sm(((y-t)/h-a)/(b-a));};
     const card=$('.next .card'), nt=docTop(card);
