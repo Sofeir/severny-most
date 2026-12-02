@@ -896,6 +896,8 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
         if(c!==undefined){ prog=true; park=c; l.scrollTo(c,{duration:.8}); }
       },100); });
   }).catch(()=>{});
+  /* первая буква текстовых полей заявки всегда заглавная */
+  $$('#zayavka input[name=other],#zayavka input[name=what],#zayavka input[name=name]').forEach(i=>i.addEventListener('input',()=>{ const v=i.value, f=v.charAt(0).toUpperCase(); if(v && f!==v.charAt(0)){ const s=i.selectionStart, e=i.selectionEnd; i.value=f+v.slice(1); i.setSelectionRange(s,e); } }));
   { const km=$('.k-map'); km.addEventListener('click',()=>km.classList.add('on')); km.addEventListener('mouseleave',()=>km.classList.remove('on')); addEventListener('pointerdown',e=>{ if(!km.contains(e.target)) km.classList.remove('on'); }); }
   let H=innerHeight, its=[];
   const docTop=el=>{let t=0;for(;el;el=el.offsetParent)t+=el.offsetTop;return t;};
