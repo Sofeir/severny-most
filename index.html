@@ -123,7 +123,8 @@ body.menu .mnav a:nth-child(6){transition-delay:300ms}
 /* живая точка: плоская синяя, без блика и объёма */
 .dot{position:relative;width:0.5rem;height:0.5rem;border-radius:50%;flex:none;background:var(--blue-500)}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--blue-500);animation:ping 2s var(--ease) infinite;z-index:-1}
-.grad{background:linear-gradient(90deg,#0E1726,#5A6880);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad,.heading-3{background:linear-gradient(90deg,#26344F,#7686A2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heading-3{width:fit-content;max-width:100%}
 .grad .soft{color:var(--blue-600);-webkit-text-fill-color:var(--blue-600)}
 /* что ремонтируем: тихие стеклянные пилюли под кнопкой; нажатие выбирает технику в заявке */
 .kinds{display:flex;flex-direction:column;gap:0.5rem;scroll-margin-top:6rem}
@@ -309,6 +310,34 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 .c-none{padding:1rem 1.5rem;border-radius:1rem;background:rgba(240,246,255,.7);color:var(--ink-2)}
 .c-grid .r-empty{background:none;padding:0}
 
+/* блок «Отзывы»: живые отзывы со старого сайта, первые шесть, остальные по кнопке */
+.otz{padding-top:8rem;scroll-margin-top:5rem}
+.otz .wrap{display:flex;flex-direction:column;gap:2rem}
+.o-head{display:flex;flex-direction:column;gap:0.75rem;max-width:42.5rem}
+.o-head p{color:var(--ink-2)}
+.o-grid{columns:3 20rem;column-gap:1.5rem}
+.o-card{break-inside:avoid;margin:0 0 1.5rem;display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border-radius:1.5rem}
+.o-card[hidden]{display:none}
+.o-card p{color:var(--ink);text-wrap:pretty}
+.o-who{display:flex;align-items:center;gap:0.75rem}
+.o-av{width:2.5rem;height:2.5rem;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--blue-50);color:var(--blue-600);font-weight:600}
+.o-who small{display:block;color:var(--ink-3)}
+.o-more{align-self:center;padding:0.75rem 1.5rem;border-radius:624.938rem;color:var(--ink);transition:transform .3s var(--ease),background-color .3s var(--ease)}
+.o-more:hover{transform:translateY(-2px)} .o-more:active{transform:scale(.98)}
+
+/* блок «Контакты»: данные и крупная карта */
+.kont{padding-top:8rem;scroll-margin-top:5rem}
+.kont .wrap{display:flex;flex-direction:column;gap:2rem}
+.k-head{display:flex;flex-direction:column;gap:0.75rem;max-width:42.5rem}
+.k-head p{color:var(--ink-2)}
+.k-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:1.5rem;align-items:stretch}
+.k-info{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;padding:2rem;border-radius:1.5rem}
+.k-info dl{display:flex;flex-direction:column;gap:0.25rem}
+.k-info dt{color:var(--ink-3)} .k-info dd{margin-bottom:1rem}
+.k-info dd a{transition:color .3s var(--ease)} .k-info dd a:hover{color:var(--blue-600)}
+.k-map{min-height:26rem;border-radius:1.5rem;overflow:hidden;padding:0.5rem}
+.k-map iframe{display:block;width:100%;height:100%;min-height:25rem;border:0;border-radius:1rem}
+
 /* следующий блок (заглушка) */
 .next{padding:6rem 2rem 10rem;scroll-margin-top:6rem}
 .next .card{max-width:71rem;margin:0 auto;border-radius:1.5rem;padding:3rem;display:flex;flex-direction:column;gap:0.75rem}
@@ -326,6 +355,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   .burger{display:block}
   .hero .wrap{grid-template-columns:1fr;gap:3rem}
   .r-panel{grid-template-columns:1fr;gap:2rem}
+  .k-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .wrap{padding:0 1rem}
@@ -344,7 +374,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   .t-stat b{font-size:1.875rem;line-height:2.25rem}
   .fab{right:1rem;bottom:1rem} .fabmenu{right:1rem;bottom:5.5rem}
   .heading-3{font-size:1.875rem;line-height:2.25rem}
-  .remont{padding-top:4rem} .ceny{padding-top:5rem} .c-find{align-self:stretch;width:auto} .c-card{padding:1.25rem}
+  .remont{padding-top:4rem} .ceny,.otz,.kont{padding-top:5rem} .k-info{padding:1.25rem} .k-map{min-height:20rem} .k-map iframe{min-height:19rem}.o-card{padding:1.25rem}.c-find{align-self:stretch;width:auto} .c-card{padding:1.25rem}
   .tabs{align-self:stretch}
   .r-panel{padding:1.25rem}
   .plist li{gap:1rem}
@@ -369,8 +399,8 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     <li><a href="#main" aria-current="page">Главная</a></li>
     <li><a href="#remont">Ремонт</a></li>
     <li><a href="#ceny">Цены</a></li>
-    <li><a href="#next">Отзывы</a></li>
-    <li><a href="#next">Контакты</a></li>
+    <li><a href="#otz">Отзывы</a></li>
+    <li><a href="#kont">Контакты</a></li>
   </ul></nav>
   <div class="act">
   <a class="tel-l title-4" href="tel:+73432222717" aria-label="Позвонить: +7 343 222 27 17"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222 158.4l-46.9-21a16 16 0 0 0-15.2 1.4l-25.1 16.7a76.6 76.6 0 0 1-34.8-34.6l16.6-25.4a16 16 0 0 0 1.3-15.1l-21-46.9A16 16 0 0 0 80.3 24 56 56 0 0 0 32 80c0 79.4 64.6 144 144 144a56 56 0 0 0 56-48.3 16 16 0 0 0-10-17.3z"/></svg></span><span class="n">+7 343 222 27 17</span></a>
@@ -379,7 +409,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   </div>
 </header>
 <nav class="mnav" aria-label="Меню">
-  <a href="#main">Главная</a><a href="#remont">Ремонт</a><a href="#ceny">Цены</a><a href="#next">Отзывы</a><a href="#next">Контакты</a>
+  <a href="#main">Главная</a><a href="#remont">Ремонт</a><a href="#ceny">Цены</a><a href="#otz">Отзывы</a><a href="#kont">Контакты</a>
   <a class="m-tel" href="tel:+73432222717">+7 343 222 27 17</a>
 </nav>
 
@@ -470,11 +500,42 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   </div>
 </section>
 
+<section class="otz" id="otz" aria-labelledby="o-title">
+  <div class="wrap">
+    <div class="o-head">
+      <h2 class="heading-3 rv" id="o-title">Что говорят клиенты</h2>
+      <p class="body-2 rv">Отзывы с&nbsp;прежнего сайта сервиса, 2016&ndash;2019 годы. Тексты прежние, поправлены опечатки и знаки препинания.</p>
+    </div>
+    <div class="o-grid"></div>
+    <button type="button" class="o-more button-sm glass rv" aria-expanded="false"></button>
+  </div>
+</section>
+
+<section class="kont" id="kont" aria-labelledby="k-title">
+  <div class="wrap">
+    <div class="k-head">
+      <h2 class="heading-3 rv" id="k-title">Как нас найти</h2>
+      <p class="body-2 rv">Приезжайте на&nbsp;диагностику без записи. Курьер заберёт и&nbsp;привезёт технику бесплатно.</p>
+    </div>
+    <div class="k-grid">
+      <div class="k-info glass rv-g">
+        <dl class="body-3">
+          <dt class="caption-4">Адрес</dt><dd class="title-2">Екатеринбург, ул.&nbsp;Героев России, 2, 4&nbsp;этаж, офис&nbsp;8б</dd>
+          <dt class="caption-4">Телефоны</dt><dd class="title-2"><a href="tel:+73432222717">+7 343 222 27 17</a><br><a href="tel:+79089000587">+7 908 900 05 87</a></dd>
+          <dt class="caption-4">Почта</dt><dd class="title-2"><a href="mailto:it-smost@mail.ru">it-smost@mail.ru</a></dd>
+        </dl>
+        <a class="cta button-md" href="tel:+73432222717">Позвонить<span class="arr"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.7 133.7l-72 72a8 8 0 0 1-11.4-11.4L196.7 136H40a8 8 0 0 1 0-16h156.7l-58.4-58.3a8 8 0 0 1 11.4-11.4l72 72a8 8 0 0 1 0 11.4z"/></svg></span></a>
+      </div>
+      <div class="k-map glass rv-g"><iframe title="Карта: ул. Героев России, 2, Екатеринбург" src="https://yandex.ru/map-widget/v1/?text=%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%B5%D1%80%D0%BE%D0%B5%D0%B2%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%2C%202&z=16" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+    </div>
+  </div>
+</section>
+
 <section class="next" id="next" aria-label="Следующие блоки">
   <div class="card glass">
     <span class="caption-4" style="color:var(--blue-600)">Скоро здесь</span>
-    <h2 class="heading-6">Цены, отзывы, карта проезда и частые вопросы</h2>
-    <p class="body-6">Эти блоки собираем следующими, в этом же стиле. Карту сделаем крупной, чтобы был виден район и вход. Пока ссылки «Цены», «Отзывы», «Контакты» и «политика» ведут сюда.</p>
+    <h2 class="heading-6">Частые вопросы и политика конфиденциальности</h2>
+    <p class="body-6">Эти блоки собираем последними, в этом же стиле. Пока ссылка «политика» ведёт сюда.</p>
   </div>
 </section>
 </main>
@@ -484,7 +545,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   <span class="hl" aria-hidden="true"></span>
   <a href="#zayavka" data-go="form"><span class="ic"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="48" y="32" width="160" height="192" rx="16"/><path d="M88 88h80M88 128h80M88 168h48"/></svg></span><span class="tx"><b class="title-4">Оставить заявку</b><small class="caption-5">без звонка, за минуту</small></span></a>
   <button type="button" data-go="status"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 24a104 104 0 1 0 104 104A104.1 104.1 0 0 0 128 24zm56 112h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 0 16z"/></svg></span><span class="tx"><b class="title-4">Статус ремонта</b><small class="caption-5">по номеру заявки</small></span></button>
-  <a href="#next"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.2 83.4 134.6a8 8 0 0 0 9.2 0C136 236.2 216 179.3 216 104a88.1 88.1 0 0 0-88-88zm0 56a32 32 0 1 1-32 32 32 32 0 0 1 32-32z"/></svg></span><span class="tx"><b class="title-4">Как добраться</b><small class="caption-5">Героев России, 2</small></span></a>
+  <a href="#kont"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.2 83.4 134.6a8 8 0 0 0 9.2 0C136 236.2 216 179.3 216 104a88.1 88.1 0 0 0-88-88zm0 56a32 32 0 1 1-32 32 32 32 0 0 1 32-32z"/></svg></span><span class="tx"><b class="title-4">Как добраться</b><small class="caption-5">Героев России, 2</small></span></a>
   <a href="tel:+73432222717"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222 158.4l-46.9-21a16 16 0 0 0-15.2 1.4l-25.1 16.7a76.6 76.6 0 0 1-34.8-34.6l16.6-25.4a16 16 0 0 0 1.3-15.1l-21-46.9A16 16 0 0 0 80.3 24 56 56 0 0 0 32 80c0 79.4 64.6 144 144 144a56 56 0 0 0 56-48.3 16 16 0 0 0-10-17.3z"/></svg></span><span class="tx"><b class="title-4">Позвонить</b><small class="caption-5">+7 343 222 27 17</small></span></a>
 </div>
 
@@ -513,7 +574,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 
   /* плавный переход по якорям (через Lenis, если он загрузился) */
   /* экраны-«якоря»: сюда прокрутка доводится сама. Y считает meas(): 0 и заголовок «Ремонт» на 6.5rem от верха */
-  const snaps={main:0,remont:0,ceny:0}; let prog=false;
+  const snaps={main:0,remont:0,ceny:0,otz:0,kont:0}; let prog=false;
   const goTo=el=>{ if(!el) return; prog=true; setTimeout(()=>prog=false,1700);
     const y=el===B?0:snaps[el.id]??null;
     if(window.snLenis) window.snLenis.scrollTo(y===null?el:y,{offset:y===null?-96:0,duration:1.2});
@@ -528,7 +589,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 
   /* шторка в шапке: при нажатии сразу едет к пункту, при прокрутке следует за разделом */
   const sh=$('.shtorka'), navA=$$('.links a'), mA=$$('.mnav a[href^="#"]');
-  let curI=0, spyLock=0, remTop=0, cenyTop=1e9, nextTop=1e9;
+  let curI=0, spyLock=0, remTop=0, cenyTop=1e9, otzTop=1e9, kontTop=1e9;
   const placeSh=()=>{const a=navA[curI]; if(!a.offsetWidth) return;
     sh.style.width=a.offsetWidth+'px'; sh.style.transform=`translateX(${a.offsetLeft}px)`;};
   const setActive=i=>{ if(i<0) return; curI=i;
@@ -536,7 +597,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     placeSh(); };
   [navA,mA].forEach(l=>l.forEach((a,i)=>a.addEventListener('click',()=>{ setActive(i); spyLock=Date.now()+1400; })));
   function spy(y){ if(Date.now()<spyLock) return;
-    const g=y+H*.5>=nextTop?'#next':y+H*.4>=cenyTop?'#ceny':y+H*.4>=remTop?'#remont':'#main';
+    const g=y+H*.4>=kontTop?'#kont':y+H*.4>=otzTop?'#otz':y+H*.4>=cenyTop?'#ceny':y+H*.4>=remTop?'#remont':'#main';
     if(navA[curI].getAttribute('href')!==g) setActive(navA.findIndex(a=>a.getAttribute('href')===g)); }
 
   /* «Другое»: вместо пилюль строка ввода; крестик или Esc возвращают список */
@@ -618,7 +679,31 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
     e.target.querySelectorAll('.rv,.rv-g').forEach((el,i)=>el.style.setProperty('--d',(i*90)+'ms'));
     e.target.classList.add('in'); io.unobserve(e.target); }),{rootMargin:'0px 0px -15% 0px'});
-  io.observe($('.remont')); io.observe($('.ceny'));
+  io.observe($('.remont')); io.observe($('.ceny')); io.observe($('.otz')); io.observe($('.kont'));
+
+  /* блок «Отзывы»: 13 живых отзывов старого сайта (спам 2020 и 2026 годов не берём); Семен должен подтвердить показ. Исправлены только опечатки */
+  const OTZ=[
+    ['Татьяна','2019-11','Обращались с ремонтом принтера. Всё супер, общительные вежливые сотрудники! Всё объяснили, рассказали. Сделано было всё в кратчайшие сроки. Нареканий нет! Рекомендую всем!!'],
+    ['Дмитрий','2019-06','Качественно, быстро и не дорого. Огромное спасибо. Всем рекомендую'],
+    ['Антон','2019-05','Залил свой ноутбук жидкостью. 1.5 года на издыхании работал. Клавиатура перестала работать, материнская плата подверглась коррозии. Долго выбирал в какой сервис отнести на ремонт. Доверился оценке и отзывам уже пользовавшихся людей. И не зря. Сдал ноутбук'],
+    ['Евгений','2018-10','Огромное спасибо за ремонт телефона Самсунг. Мастер был очень хорошим специалистом. Быстро нашёл причину поломки и исправил. Понравилось человеческое отношение к клиентам. Большое вам спасибо!'],
+    ['Элина','2017-09','Спасибо коллективу Северного Моста за реанимированный любимый ноутбук! Особая благодарность Семену за профессионализм и терпение при общении с клиентами! ))'],
+    ['Дмитрий Борман','2017-08','Спасибо за отлично сделанную работу. Доволен результатом ремонта. Мой ноутбук обрёл вторую жизнь после ремонта. Всё на высшем уровне, спасибо ребята, так держать'],
+    ['Алла','2017-01','Заменили разъём на электронной книге, я очень довольна! Всё работает, а самое главное цена ремонта совпадает с той, что говорит оператор по телефону. Спасибо Вам.'],
+    ['Андрей','2017-01','Хочу выразить благодарность сервисному центру. Чистил ноут, до этого чистил у них же. Сделали быстро, курьер привёз на дом. Хотя мог бы и подождать на месте, но у ребят завал. И это хорошо. Значит, есть работа. Всем рекомендую. Недорого и качественно. Спасибо Семену. Как понимаю, руководителю. Процветания вашей фирме. Буду обращаться ещё, и Вас рекомендовать.'],
+    ['Татьяна','2016-11','Огромное спасибо «Северный Мост»! Такого высокого уровня обслуживания не встречала ни у кого! Качество на высоте! Была серьёзная проблема с ноутбуком (корпусной ремонт + проблема в операционной системе): бесплатно приехали, забрали… и вернули на следующий день как новенький!!! Ребята очень вежливые и позитивные! Так держать!!!'],
+    ['Игорь Килин','2016-11','Ребята молодцы! Качество работ на высшем уровне! Чинил у них свой ноутбук после неудачной попытки ремонта в другом сервисе. Дополнительных услуг не навязывали, рекомендации по дальнейшему использованию получил. Только вот находятся от моего дома далеко, желаю вам перебраться в центр или ближе к метро.'],
+    ['Сергей','2016-10','Вернули мой телефон к жизни меньше чем за один день. Утром курьер забрал в ремонт, вечером вернули так же курьером. Спасибо ребята! Всё чётко сделали и ещё скидку на будущее пообещали, хотя и так цена понравилась'],
+    ['Иван','2016-09','Большое спасибо за быстрый ремонт моего ноутбука. Порадовало всё! Бесплатная доставка в обе стороны (курьер приехал через 40 минут после звонка, и это в утренние часы, когда все едут на работу), время ремонта оперативное, и качество тоже понравилось, всё работает. Отдельно отмечу: почистили от загрязнений корпус ноутбука, матрицу и клавиатуру, хотя об этом даже разговора не было. Видимо, так у них принято, мелочь, а приятно! Ведь сегодня очень важно не потерять время. Обязательно обращусь ещё за профилактикой в следующем году. Рекомендую этот сервис! Проверено на себе!'],
+    ['Александр Арапов','2016-08','Качественно и оперативно произвели ремонт ноутбука. Курьер бесплатно забрал и после ремонта привёз ноутбук прямо домой. Рекомендую чинить технику тут, отличная фирма!']
+  ];
+  const og=$('.o-grid'), oBtn=$('.o-more'), OSHOW=6;
+  og.innerHTML=OTZ.map(([n,d,t],i)=>{ const [y,m]=d.split('-'), mo=new Date(+y,m-1,1).toLocaleDateString('ru',{month:'long'});
+    return `<figure class="o-card glass rv-g"${i>=OSHOW?' hidden':''}><blockquote class="body-3"><p>${t}</p></blockquote><figcaption class="o-who"><span class="o-av" aria-hidden="true">${n[0]}</span><span class="title-4">${n}<small class="caption-5">${mo} ${y}</small></span></figcaption></figure>`; }).join('');
+  oBtn.textContent=`Показать все ${OTZ.length}`;
+  oBtn.addEventListener('click',()=>{ const open=oBtn.getAttribute('aria-expanded')==='true';
+    $$('.o-card').forEach((c,i)=>{ if(i>=OSHOW) c.hidden=open; });
+    oBtn.setAttribute('aria-expanded',!open); oBtn.textContent=open?`Показать все ${OTZ.length}`:'Свернуть'; meas(); });
 
   /* блок «Цены»: те же REM, ничего не дублируем руками. Поиск прячет строки и карточки без совпадений */
   const cg=$('.c-grid'), cNone=$('.c-none');
@@ -738,10 +823,12 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   let H=innerHeight, its=[];
   const docTop=el=>{let t=0;for(;el;el=el.offsetParent)t+=el.offsetTop;return t;};
   function meas(){
-    H=innerHeight; remTop=docTop($('#remont')); cenyTop=docTop($('#ceny')); nextTop=docTop($('#next'));
+    H=innerHeight; remTop=docTop($('#remont')); cenyTop=docTop($('#ceny')); otzTop=docTop($('#otz')); kontTop=docTop($('#kont'));
     const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
     snaps.remont=Math.max(0,Math.round(docTop($('.r-head'))-6.5*rem));
-    snaps.ceny=Math.max(0,Math.round(docTop($('.c-head'))-6.5*rem)); placeSh(); requestAnimationFrame(()=>sh.classList.remove('cold'));
+    snaps.ceny=Math.max(0,Math.round(docTop($('.c-head'))-6.5*rem));
+    snaps.otz=Math.max(0,Math.round(docTop($('.o-head'))-6.5*rem));
+    snaps.kont=Math.max(0,Math.round(docTop($('.k-head'))-6.5*rem)); placeSh(); requestAnimationFrame(()=>sh.classList.remove('cold'));
     /* каждая плитка гаснет, когда её верх уходит под шапку; заявку не гасим, пока в ней фокус */
     const ex=(el,a,b)=>{const t=docTop(el)-96,h=Math.max(el.offsetHeight,1);return y=>1-sm(((y-t)/h-a)/(b-a));};
     const card=$('.next .card'), nt=docTop(card);
