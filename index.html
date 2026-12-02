@@ -73,9 +73,10 @@ svg{display:block}
 @keyframes ping{from{transform:scale(1);opacity:.55}to{transform:scale(2.6);opacity:0}}
 
 /* шапка из трёх частей: логотип слева, разделы, справа телефон и заявка. Без чёрных кнопок */
-.nav{position:fixed;z-index:30;top:1.5rem;left:0;right:0;margin:0 auto;max-width:96rem;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;pointer-events:none}
+.nav{position:fixed;z-index:30;top:1.5rem;left:0;right:0;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;pointer-events:none}
 .nav > *{pointer-events:auto;display:flex;align-items:center}
-.nav .logo svg{height:3rem;width:auto}
+.nav .logo svg{height:4rem;width:auto}
+@media (min-width:1025px){.nav{display:grid;grid-template-columns:1fr auto 1fr}.nav > .act{justify-self:end}}
 .links{padding:0.25rem;border-radius:624.938rem}
 .act{gap:0.75rem}
 .nav ul{position:relative;display:flex;gap:0.25rem;list-style:none}
@@ -430,7 +431,6 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 <section class="remont" id="remont" aria-labelledby="r-title">
   <div class="wrap">
     <div class="r-head">
-      <span class="tag caption-4 rv">Ремонт</span>
       <h2 class="heading-3 rv" id="r-title">Что чиним и&nbsp;сколько это стоит</h2>
       <p class="body-2 rv">Выберите технику: покажем частые работы и&nbsp;цены. Диагностика бесплатно.</p>
     </div>
@@ -481,8 +481,12 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   setTimeout(()=>hero.classList.add('settled'),2600);
 
   /* плавный переход по якорям (через Lenis, если он загрузился) */
-  const goTo=el=>{ if(!el) return;
-    if(window.snLenis) window.snLenis.scrollTo(el,{offset:-96,duration:1.1}); else el.scrollIntoView({behavior:reduce?'auto':'smooth'}); };
+  /* экраны-«якоря»: сюда прокрутка доводится сама. Y считает meas(): 0 и заголовок «Ремонт» на 6.5rem от верха */
+  const snaps={main:0,remont:0}; let prog=false;
+  const goTo=el=>{ if(!el) return; prog=true; setTimeout(()=>prog=false,1700);
+    const y=el===B?0:el.id==='remont'?snaps.remont:null;
+    if(window.snLenis) window.snLenis.scrollTo(y===null?el:y,{offset:y===null?-96:0,duration:1.2});
+    else scrollTo({top:y===null?el.getBoundingClientRect().top+scrollY-96:y,behavior:'smooth'}); };
   const focusForm=()=>{ goTo(form);
     form.classList.add('flash'); setTimeout(()=>form.classList.remove('flash'),1400);
     setTimeout(()=>{const f=form.querySelector('[name=what]'); if(f&&!form.querySelector('.done:not([hidden])')) f.focus({preventScroll:true});},700); };
@@ -665,14 +669,29 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   });
 
   /* прокрутка как в Travelux: плавное колесо, первый экран мягко уходит вверх */
-  if(!reduce) import('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs').then(({default:Lenis})=>{
+  /* без проверки reduce: у части людей в Windows отключены анимации, и колесо тогда прыгает ступеньками */
+  import('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs').then(({default:Lenis})=>{
     const l=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1}); window.snLenis=l;
     const f=t=>{l.raf(t);requestAnimationFrame(f);}; requestAnimationFrame(f);
+    /* фиксация: колесо остановилось рядом с экраном-якорем впереди по ходу — мягко довести до него.
+       Назад не тянем, поэтому из якоря можно спокойно выйти. */
+    let last=0, dir=1, t=0, g0=null;
+    l.on('scroll',()=>{ const y=l.scroll; if(Math.abs(y-last)>.5) dir=y>last?1:-1; last=y;
+      if(g0===null) g0=y;
+      /* один жест колеса не пролетает якорь насквозь: упёрлись, пауза, и следующий жест идёт дальше */
+      if(!prog){ const s=Object.values(snaps).find(s=>dir>0?g0<s-2&&y>s:g0>s+2&&y<s);
+        if(s!==undefined){ prog=true; l.scrollTo(s,{duration:.5,lock:true}); } }
+      clearTimeout(t); t=setTimeout(()=>{ g0=null;
+        if(prog){ prog=false; return; }
+        const Z=H*.35, c=Object.values(snaps).filter(s=>dir>0?s-y>2&&s-y<Z:y-s>2&&y-s<Z).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y))[0];
+        if(c!==undefined){ prog=true; l.scrollTo(c,{duration:.8}); }
+      },140); });
   }).catch(()=>{});
   let H=innerHeight, its=[];
   const docTop=el=>{let t=0;for(;el;el=el.offsetParent)t+=el.offsetTop;return t;};
   function meas(){
-    H=innerHeight; remTop=docTop($('#remont')); nextTop=docTop($('#next')); placeSh(); requestAnimationFrame(()=>sh.classList.remove('cold'));
+    H=innerHeight; remTop=docTop($('#remont')); nextTop=docTop($('#next'));
+    snaps.remont=Math.max(0,Math.round(docTop($('.r-head'))-6.5*parseFloat(getComputedStyle(document.documentElement).fontSize))); placeSh(); requestAnimationFrame(()=>sh.classList.remove('cold'));
     /* каждая плитка гаснет, когда её верх уходит под шапку; заявку не гасим, пока в ней фокус */
     const ex=(el,a,b)=>{const t=docTop(el)-96,h=Math.max(el.offsetHeight,1);return y=>1-sm(((y-t)/h-a)/(b-a));};
     const card=$('.next .card'), nt=docTop(card);
