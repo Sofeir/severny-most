@@ -77,8 +77,11 @@ svg{display:block}
 .nav{position:fixed;z-index:30;top:1.5rem;left:0;right:0;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;pointer-events:none}
 .nav > *{pointer-events:auto;display:flex;align-items:center}
 .nav .logo svg{height:4rem;width:auto}
-.nav{transition:translate .5s var(--ease)}
-.nav.away{translate:0 -200%}
+/* на ПК и планшете логотип и телефон видны только вверху страницы, разделы и заявка остаются */
+@media (min-width:641px){
+  .nav .logo,.nav .tel-l{transition:opacity .4s var(--ease),translate .5s var(--ease),visibility .4s,background-color .3s var(--ease)}
+  .nav.past .logo,.nav.past .tel-l{opacity:0;translate:0 -.75rem;visibility:hidden;pointer-events:none}
+}
 @media (min-width:1025px){.nav{display:grid;grid-template-columns:1fr auto 1fr}.nav > .act{justify-self:end}}
 .links{padding:0.25rem;border-radius:624.938rem}
 .act{gap:0.75rem}
@@ -980,10 +983,6 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     /* заголовок FAQ липкий: его offsetTop плывёт при прокрутке, поэтому считаем от самой секции */
     snaps.faq=Math.max(0,Math.round(docTop($('#faq'))+parseFloat(getComputedStyle($('#faq')).paddingTop)-6.5*rem));
     snaps.kont=Math.max(0,Math.round(docTop($('.k-head'))-6.5*rem)); placeSh(); requestAnimationFrame(()=>sh.classList.remove('cold'));
-    /* каждая плитка гаснет, когда её верх уходит под шапку; заявку не гасим, пока в ней фокус */
-    const ex=(el,a,b)=>{const t=docTop(el)-96,h=Math.max(el.offsetHeight,1);return y=>1-sm(((y-t)/h-a)/(b-a));};
-    its=[{el:$('.copy'),dy:-80,blur:reduce?0:10,v:ex($('.copy'),.05,.75),k:-1},
-         ...$$('.bento .tile').map(el=>({el,dy:-40,blur:0,v:ex(el,.35,1),k:-1,keep:el===form}))];
     run();
   }
   function run(){
@@ -997,6 +996,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     }
     spy(y);
     /* шапка уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх */
+    nav.classList.toggle('past',y>=80);
     const d=y-lastY;
     if(y<80) nav.classList.remove('away');
     else if(Math.abs(d)>8){ nav.classList.toggle('away',d>0&&!document.body.classList.contains('menu')); }
