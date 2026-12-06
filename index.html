@@ -705,9 +705,12 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   /* плавный переход по якорям (через Lenis, если он загрузился) */
   /* экраны-«якоря»: сюда прокрутка доводится сама. Y считает meas(): 0 и заголовок «Ремонт» на 6.5rem от верха */
   const snaps={main:0,remont:0,ceny:0,otz:0,faq:0,kont:0}; let prog=false;
-  const goTo=el=>{ if(!el) return; prog=true; setTimeout(()=>prog=false,1700);
+  /* navOn: идёт переход по кнопке шапки. Пока он идёт, фиксация на якорях выключена, иначе проезд мимо якоря перехватывает ход и сбивает цель.
+     Конец: доехали (onComplete), человек начал крутить сам или прошло 2,5 с. Номер перехода (navId) не даёт старому таймеру закончить новый переход. */
+  let navOn=false, navId=0;
+  const goTo=el=>{ if(!el) return; const id=++navId; navOn=true; setTimeout(()=>{ if(id===navId) navOn=false; },2500);
     const y=el===B?0:snaps[el.id]??null;
-    if(window.snLenis) window.snLenis.scrollTo(y===null?el:y,{offset:y===null?-96:0,duration:1.2});
+    if(window.snLenis) window.snLenis.scrollTo(y===null?el:y,{offset:y===null?-96:0,duration:1.2,onComplete:()=>{ if(id===navId) navOn=false; }});
     else scrollTo({top:y===null?el.getBoundingClientRect().top+scrollY-96:y,behavior:'smooth'}); };
   const focusForm=()=>{ goTo(form);
     form.classList.add('flash'); setTimeout(()=>form.classList.remove('flash'),1400);
@@ -936,7 +939,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
        хвост инерции и продолжающийся жест не проскакивают дальше. Новый жест (пауза колеса 130 мс) выходит из якоря. */
     let last=0, dir=1, t=0, hold=0, holdMax=0, lastW=0, gid=0, hid=-1, park=null;
     const l=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1,
-      virtualScroll:({event})=>{ if(event.type!=='wheel') return true;
+      virtualScroll:({event})=>{ navOn=false; if(event.type!=='wheel') return true;
         const n=performance.now(); if(n-lastW>=130) gid++; lastW=n;
         if(n<hold||(gid===hid&&n<holdMax)){ event.preventDefault(); return false; }
         prog=false; /* человек снова крутит: недоведённый «подтягивающий» ход больше не отключает якорь */
@@ -944,6 +947,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     window.snLenis=l;    const f=t=>{l.raf(t);requestAnimationFrame(f);}; requestAnimationFrame(f);
     l.on('scroll',()=>{ const y=l.scroll; if(Math.abs(y-last)>.5) dir=y>last?1:-1;
       if(park!==null&&Math.abs(y-park)>40) park=null;
+      if(navOn){ last=y; clearTimeout(t); return; }
       if(!prog){ const s=Object.values(snaps).find(s=>s>0&&s!==park&&(last<s&&y>=s||last>s&&y<=s));
         if(s!==undefined){ const n=performance.now(); hold=n+250; holdMax=n+750; hid=gid; prog=true; park=s; l.scrollTo(s,{duration:.35,lock:true}); } }
       last=y;
