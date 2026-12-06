@@ -886,9 +886,9 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 
   /* заявка: проверка в браузере, в демо никуда не отправляется */
   const tel=form.querySelector('[name=tel]'), agree=form.querySelector('[name=agree]'), eTel=$('#e-tel'), eAg=$('#e-agree');
-  /* SERVER: настоящая отправка на наш сервер (пока только при локальном запуске, node сервер/server.js).
-     На опубликованном сайте остаётся демо без почты. Когда появится боевой сервер, заменить условие на его адрес. */
-  const SERVER=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  /* SERVER: настоящая отправка на наш сервер (node сервер/server.js отдаёт сайт и API с одного адреса).
+     Демо без почты остаётся только на GitHub Pages и при открытии файла с диска: там сервера нет. */
+  const SERVER=/^https?:$/.test(location.protocol)&&!/\.github\.io$/.test(location.hostname);
   const mailIn=form.querySelector('[name=email]'), eMail=$('#e-mail'), mailf=$('#mailf');
   const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
   mailf.hidden=!SERVER; if(SERVER) form.querySelector('.demo').hidden=true;
