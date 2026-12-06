@@ -219,6 +219,13 @@ body.menu .mnav a:nth-child(6){transition-delay:200ms} body.menu .mnav a:nth-chi
 .done p{color:rgba(255,255,255,.78)}
 .done .again{padding:0.5rem 1rem;border-radius:624.938rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);transition:background-color .3s var(--ease)}
 .done .again:hover{background:rgba(255,255,255,.2)}
+.mailfix{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;width:100%}
+.mailfix .fixbtn{color:#fff;text-decoration:underline;text-underline-offset:.2em;padding:.25rem 0}
+.mailfix .fixf{display:flex;gap:.5rem;width:100%;flex-wrap:wrap}
+.mailfix .fixf input{flex:1 1 11rem;height:2.5rem;padding:0 .75rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff}
+.mailfix .fixf input::placeholder{color:rgba(255,255,255,.45)}
+.mailfix .fixf input:focus{outline:0;border-color:var(--blue-300);background:rgba(255,255,255,.14)}
+.mailfix .fixgo{padding:.5rem 1rem;border-radius:624.938rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff}
 .demo{color:rgba(255,255,255,.5)}
 
 .t-stat{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;min-height:8.75rem}
@@ -543,6 +550,8 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
           <label class="fld"><span class="caption-4">Телефон</span><input name="tel" class="body-6" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 900 000 00 00" required aria-describedby="e-tel"></label>
         </div>
         <span class="err caption-4 fbody" id="e-tel" role="alert"></span>
+        <label class="fld fbody" id="mailf" hidden><span class="caption-4">Почта</span><input name="email" class="body-6" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="name@mail.ru" aria-describedby="e-mail"></label>
+        <span class="err caption-4 fbody" id="e-mail" role="alert"></span>
         <label class="agree caption-5 fbody"><input type="checkbox" name="agree" required aria-describedby="e-agree"><span>Согласен на обработку персональных данных по <a href="#policy">политике</a></span></label>
         <span class="err caption-4 fbody" id="e-agree" role="alert"></span>
         <button class="send button-md fbody" type="submit">Отправить заявку<span class="arr"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.7 133.7l-72 72a8 8 0 0 1-11.4-11.4L196.7 136H40a8 8 0 0 1 0-16h156.7l-58.4-58.3a8 8 0 0 1 11.4-11.4l72 72a8 8 0 0 1 0 11.4z"/></svg></span></button>
@@ -552,6 +561,11 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
           <h2 class="heading-6">Заявка <span class="no"></span> принята</h2>
           <p class="body-6"></p>
           <p class="demo caption-5">Это демо: заявка никуда не отправлена.</p>
+          <div class="mailfix caption-4" hidden>
+            <button type="button" class="fixbtn">Письмо не пришло или опечатка в почте?</button>
+            <div class="fixf" hidden><input name="fixmail" class="body-6" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="name@mail.ru" aria-label="Правильная почта"><button type="button" class="fixgo button-sm">Отправить на эту почту</button></div>
+            <span class="err caption-4" role="alert"></span>
+          </div>
           <button type="button" class="again button-sm">Новая заявка</button>
         </div>
       </form>
@@ -872,6 +886,12 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 
   /* заявка: проверка в браузере, в демо никуда не отправляется */
   const tel=form.querySelector('[name=tel]'), agree=form.querySelector('[name=agree]'), eTel=$('#e-tel'), eAg=$('#e-agree');
+  /* SERVER: настоящая отправка на наш сервер (пока только при локальном запуске, node сервер/server.js).
+     На опубликованном сайте остаётся демо без почты. Когда появится боевой сервер, заменить условие на его адрес. */
+  const SERVER=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const mailIn=form.querySelector('[name=email]'), eMail=$('#e-mail'), mailf=$('#mailf');
+  const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  mailf.hidden=!SERVER; if(SERVER) form.querySelector('.demo').hidden=true;
   const digits=v=>v.replace(/\D/g,'');
   const telOk=v=>{const d=digits(v); return d.length===11&&/^[78]/.test(d) || d.length===10&&d[0]==='9';};
   const fmt=v=>{let d=digits(v); if(d.length===10) d='7'+d; if(d[0]==='8') d='7'+d.slice(1);
@@ -879,9 +899,12 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   const chk=()=>{
     const t=telOk(tel.value); tel.setAttribute('aria-invalid',!t);
     eTel.textContent=t?'':(tel.value.trim()?'Проверьте номер: нужно 11 цифр, например +7 912 345 67 89':'Укажите телефон, чтобы мастер мог связаться с вами');
+    const m=!SERVER||mailOk(mailIn.value); mailIn.setAttribute('aria-invalid',!m);
+    eMail.textContent=m?'':(mailIn.value.trim()?'Проверьте почту: нужен адрес вида name@mail.ru':'Укажите почту: на неё придёт ссылка для кабинета');
     eAg.textContent=agree.checked?'':'Нужно согласие на обработку данных';
-    return t&&agree.checked;
+    return t&&m&&agree.checked;
   };
+  mailIn.addEventListener('blur',()=>{ if(mailIn.value.trim()) chk(); });
   /* в поле сразу стоит +7, цифры дописываются по маске +7 902 123 45 67 */
   const mask=(v,del)=>{ let d=digits(v); if(!d) return del?'':'+7 '; if(d[0]==='8') d='7'+d.slice(1); else if(d[0]!=='7') d='7'+d; d=d.slice(0,11);
     const p=[d.slice(1,4),d.slice(4,7),d.slice(7,9),d.slice(9,11)].filter(Boolean); return '+7'+(p.length?' '+p.join(' '):' '); };
@@ -895,8 +918,29 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   let seq=2417;
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    if(!chk()){ (telOk(tel.value)?agree:tel).focus(); return; }
+    if(!chk()){ (!telOk(tel.value)?tel:SERVER&&!mailOk(mailIn.value)?mailIn:agree).focus(); return; }
     const send=form.querySelector('.send'); send.setAttribute('aria-busy','true');
+    const finish=(no,text,withFix)=>{
+      form.querySelector('.no').textContent=no;
+      form.querySelector('.done p').textContent=text;
+      form.querySelector('.mailfix').hidden=!withFix;
+      form.querySelectorAll('.fbody').forEach(x=>x.hidden=true);
+      form.querySelector('.done').hidden=false; form.querySelector('.again').focus({preventScroll:true});
+    };
+    if(SERVER){
+      const k0=form.kind.value==='Другое'?(oIn.value.trim()||'Другое'):form.kind.value;
+      fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device:k0,problem:form.what.value,name:form.name.value,phone:tel.value,email:mailIn.value,agree:agree.checked})})
+        .then(r=>r.json().catch(()=>({ok:false}))).catch(()=>({ok:false,error:'Нет связи с сервером. Позвоните нам: +7 343 222 27 17'}))
+        .then(r=>{
+          send.removeAttribute('aria-busy');
+          if(!r.ok){ eAg.textContent=r.error||'Не удалось отправить. Позвоните нам: +7 343 222 27 17'; return; }
+          order={id:r.id,claim:r.claim};
+          finish('№ '+r.id, r.needPassword
+            ? `Мы отправили письмо на ${r.email}. Откройте его и придумайте пароль: так вы сможете следить за ремонтом. Мастер свяжется с вами по номеру ${fmt(tel.value)}.`
+            : `Мастер свяжется с вами по номеру ${fmt(tel.value)}. Следить за ремонтом можно в кабинете (/cabinet).`, r.needPassword);
+        });
+      return;
+    }
     setTimeout(()=>{
       send.removeAttribute('aria-busy');
       const name=form.name.value.trim(), k0=form.kind.value==='Другое'?(oIn.value.trim()||'Другое'):form.kind.value, kind=k0[0].toLowerCase()+k0.slice(1);
@@ -906,9 +950,22 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
       form.querySelector('.done').hidden=false; form.querySelector('.again').focus({preventScroll:true});
     },500);
   });
+  /* исправление почты после заявки (опечатка): сервер сверяет секрет заявки и шлёт письмо на новый адрес */
+  let order=null;
+  const fix=form.querySelector('.mailfix'), fixIn=fix.querySelector('input'), fixErr=fix.querySelector('.err');
+  fix.querySelector('.fixbtn').addEventListener('click',()=>{ fix.querySelector('.fixf').hidden=false; fixIn.focus(); });
+  fix.querySelector('.fixgo').addEventListener('click',()=>{
+    if(!mailOk(fixIn.value)){ fixErr.textContent='Проверьте почту: нужен адрес вида name@mail.ru'; fixIn.focus(); return; }
+    fixErr.textContent='';
+    fetch('/api/fix-email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:order.id,claim:order.claim,email:fixIn.value})})
+      .then(r=>r.json().catch(()=>({ok:false}))).catch(()=>({ok:false}))
+      .then(r=>{ if(r.ok){ form.querySelector('.done p').textContent=`Отправили письмо на ${r.email}. Откройте его и придумайте пароль.`; fix.querySelector('.fixf').hidden=true; fixIn.value=''; }
+        else fixErr.textContent=r.error||'Не получилось. Позвоните нам: +7 343 222 27 17'; });
+  });
   form.querySelector('.again').addEventListener('click',()=>{
-    form.reset(); prevKind='Телефон'; showOther(false,false); eTel.textContent=eAg.textContent=''; tel.removeAttribute('aria-invalid');
-    form.querySelector('.done').hidden=true; form.querySelectorAll('.fbody').forEach(x=>x.hidden=false);
+    form.reset(); prevKind='Телефон'; showOther(false,false); eTel.textContent=eAg.textContent=eMail.textContent=''; tel.removeAttribute('aria-invalid'); mailIn.removeAttribute('aria-invalid');
+    fix.hidden=true; fix.querySelector('.fixf').hidden=true; fixErr.textContent=''; order=null;
+    form.querySelector('.done').hidden=true; form.querySelectorAll('.fbody').forEach(x=>x.hidden=false); mailf.hidden=!SERVER;
     form.querySelector('[name=what]').focus();
   });
 
