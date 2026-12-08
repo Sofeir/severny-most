@@ -901,7 +901,8 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   /* SERVER: настоящая отправка на наш сервер (node сервер/server.js отдаёт сайт и API с одного адреса).
      Демо без почты остаётся только на GitHub Pages и при открытии файла с диска: там сервера нет. */
   const SERVER=/^https?:$/.test(location.protocol)&&!/\.github\.io$/.test(location.hostname);
-  if(SERVER) $$('.prof-l,.m-prof').forEach(a=>a.hidden=false); // кабинет есть только там, где работает сервер
+  const PAGES=/^https?:$/.test(location.protocol)&&/\.github\.io$/.test(location.hostname); // на Pages кабинет работает как демо в браузере
+  if(SERVER||PAGES) $$('.prof-l,.m-prof').forEach(a=>{a.hidden=false; if(PAGES) a.href='cabinet/'}); // иначе кабинета нет
   const mailIn=form.querySelector('[name=email]'), eMail=$('#e-mail'), mailf=$('#mailf');
   const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
   mailf.hidden=!SERVER; if(SERVER) form.querySelector('.demo').hidden=true;
