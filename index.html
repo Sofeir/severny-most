@@ -571,7 +571,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
           <span class="ok"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232.5 76.5l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 0 1 17-17L96 179l119.5-119.5a12 12 0 0 1 17 17z"/></svg></span>
           <h2 class="heading-6">Заявка <span class="no"></span> принята</h2>
           <p class="body-6"></p>
-          <p class="demo caption-5">Это демо: заявка никуда не отправлена.</p>
+          <p class="demo caption-5">Это демо: заявка сохранится только в вашем браузере и появится в демо-кабинете.</p>
           <div class="mailfix caption-4" hidden>
             <button type="button" class="fixbtn">Письмо не пришло или опечатка в почте?</button>
             <div class="fixf" hidden><input name="fixmail" class="body-6" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="name@mail.ru" aria-label="Правильная почта"><button type="button" class="fixgo button-sm">Отправить на эту почту</button></div>
@@ -902,6 +902,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
      Демо без почты остаётся только на GitHub Pages и при открытии файла с диска: там сервера нет. */
   const SERVER=/^https?:$/.test(location.protocol)&&!/\.github\.io$/.test(location.hostname);
   const PAGES=/^https?:$/.test(location.protocol)&&/\.github\.io$/.test(location.hostname); // на Pages кабинет работает как демо в браузере
+  if(PAGES) document.head.append(Object.assign(document.createElement('script'),{src:'cabinet/demo-api.js'})); // подменяет /api/* данными в браузере
   if(SERVER||PAGES) $$('.prof-l,.m-prof').forEach(a=>{a.hidden=false; if(PAGES) a.href='cabinet/'}); // иначе кабинета нет
   const mailIn=form.querySelector('[name=email]'), eMail=$('#e-mail'), mailf=$('#mailf');
   const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
@@ -955,14 +956,17 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
         });
       return;
     }
-    setTimeout(()=>{
+    const name=form.name.value.trim(), k0=form.kind.value==='Другое'?(oIn.value.trim()||'Другое'):form.kind.value, kind=k0[0].toLowerCase()+k0.slice(1);
+    const fake=()=>({no:'№ '+(++seq)});
+    /* на Pages заявка уходит в демо-кабинет (cabinet/demo-api.js); если скрипт не загрузился, показываем просто номер */
+    (PAGES?fetch('/api/orders',{method:'POST',body:JSON.stringify({device:k0,problem:form.what.value,name:form.name.value,phone:tel.value,agree:agree.checked})})
+      .then(r=>r.json()).then(r=>r.ok?{no:'№ '+r.id,saved:true}:fake()).catch(fake):Promise.resolve(fake())).then(({no,saved})=>setTimeout(()=>{
       send.removeAttribute('aria-busy');
-      const name=form.name.value.trim(), k0=form.kind.value==='Другое'?(oIn.value.trim()||'Другое'):form.kind.value, kind=k0[0].toLowerCase()+k0.slice(1);
-      form.querySelector('.no').textContent='№ '+(++seq);
-      form.querySelector('.done p').textContent=`${name?name+', м':'М'}астер свяжется с вами по номеру ${fmt(tel.value)}. Техника: ${kind}.`;
+      form.querySelector('.no').textContent=no;
+      form.querySelector('.done p').textContent=`${name?name+', м':'М'}астер свяжется с вами по номеру ${fmt(tel.value)}. Техника: ${kind}.`+(saved?' Заявка уже в демо-кабинете: вход «клиент», пароль 1234.':'');
       form.querySelectorAll('.fbody').forEach(x=>x.hidden=true);
       form.querySelector('.done').hidden=false; form.querySelector('.again').focus({preventScroll:true});
-    },500);
+    },500));
   });
   /* исправление почты после заявки (опечатка): сервер сверяет секрет заявки и шлёт письмо на новый адрес */
   let order=null;
