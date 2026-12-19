@@ -310,6 +310,11 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
 
 /* блок «Ремонт»: переключатель техники и панель с частыми работами и ценами */
 .heading-3{font-size:2.25rem;line-height:2.5rem;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.why{padding-top:6rem;scroll-margin-top:5rem}
+.why .wrap{display:flex;flex-direction:column;gap:2rem}
+.w-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;list-style:none;margin:0;padding:0}
+.w-grid li{display:flex;flex-direction:column;gap:0.5rem;padding:1.5rem;border-radius:1.5rem}
+.w-grid li span{color:var(--ink-2)}
 .remont{padding-top:6rem;scroll-margin-top:5rem}
 .remont .wrap{display:flex;flex-direction:column;gap:2rem}
 .r-head{display:flex;flex-direction:column;gap:0.75rem;max-width:42.5rem}
@@ -450,6 +455,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   .tel-l .n{display:none}
   .burger{display:block}
   .hero .wrap{grid-template-columns:1fr;gap:3rem}
+  .w-grid{grid-template-columns:1fr 1fr}
   .r-panel{grid-template-columns:1fr;gap:2rem}
   .k-grid{grid-template-columns:1fr}
   .faq .wrap{grid-template-columns:1fr;gap:2rem}
@@ -489,7 +495,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   .t-stat b{font-size:1.875rem;line-height:2.25rem}
   .fab{right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom))} .fabmenu{right:max(1rem,env(safe-area-inset-right));bottom:calc(5.5rem + env(safe-area-inset-bottom))}
   .heading-3{font-size:1.875rem;line-height:2.25rem}
-  .remont{padding-top:4rem} .ceny,.otz,.faq,.kont{padding-top:5rem} .f-item{padding:0 1.25rem} .k-info{padding:1.25rem} .k-map{min-height:22rem} #kmap .leaflet-control-zoom{display:none}.o-card{padding:1.25rem}.c-find{align-self:stretch;width:auto} .c-card{padding:1.25rem}
+  .remont,.why{padding-top:4rem} .w-grid{grid-template-columns:1fr} .ceny,.otz,.faq,.kont{padding-top:5rem} .f-item{padding:0 1.25rem} .k-info{padding:1.25rem} .k-map{min-height:22rem} #kmap .leaflet-control-zoom{display:none}.o-card{padding:1.25rem}.c-find{align-self:stretch;width:auto} .c-card{padding:1.25rem}
   .tabs{align-self:stretch}
   .r-panel{padding:1.25rem}
   .plist li{gap:1rem}
@@ -603,6 +609,23 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   </div>
 </section>
 
+<section class="why" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="r-head">
+      <h2 class="heading-3 rv" id="why-title">Почему к&nbsp;нам</h2>
+      <p class="body-2 rv">Чиним технику в&nbsp;Екатеринбурге с&nbsp;2012&nbsp;года.</p>
+    </div>
+    <ul class="w-grid">
+      <li class="glass rv-g"><b class="heading-6">Честная смета до&nbsp;начала работ</b><span class="body-6">Мастер называет цену после диагностики. Ремонт начинаем только с&nbsp;вашего согласия.</span></li>
+      <li class="glass rv-g"><b class="heading-6">Чёткие сроки</b><span class="body-6">Экспресс-диагностика от&nbsp;15&nbsp;минут. Срок ремонта называем сразу и&nbsp;держим.</span></li>
+      <li class="glass rv-g"><b class="heading-6">Запись и&nbsp;статус онлайн</b><span class="body-6">Заявка на&nbsp;сайте за&nbsp;минуту, статус ремонта видно по&nbsp;номеру заявки.</span></li>
+      <li class="glass rv-g"><b class="heading-6">Платите за&nbsp;результат</b><span class="body-6">Только за&nbsp;выполненную работу, без комиссий и&nbsp;навязанных услуг.</span></li>
+      <li class="glass rv-g"><b class="heading-6">Запчасти и&nbsp;оборудование на&nbsp;месте</b><span class="body-6">Большинство запчастей в&nbsp;наличии, паяльные станции и&nbsp;ультразвуковые ванны свои. Чиним у&nbsp;себя.</span></li>
+      <li class="glass rv-g"><b class="heading-6">Выезд на&nbsp;дом и&nbsp;в&nbsp;офис</b><span class="body-6">По&nbsp;Екатеринбургу в&nbsp;будни. На&nbsp;месте настраиваем программы и&nbsp;систему.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="remont" id="remont" aria-labelledby="r-title">
   <div class="wrap">
     <div class="r-head">
@@ -642,7 +665,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   <div class="wrap">
     <div class="o-head">
       <h2 class="heading-3 rv" id="o-title">Что говорят клиенты</h2>
-      <p class="body-2 rv">Рейтинг 4,9 в&nbsp;<a href="https://2gis.ru/ekaterinburg/firm/70000001028883133/tab/reviews" target="_blank" rel="noopener" style="color:var(--blue-700);font-weight:600">2ГИС</a>, 106 оценок. Здесь свежие отзывы оттуда.</p>
+      <p class="body-2 rv">Рейтинг 4,9 в&nbsp;<a href="https://2gis.ru/ekaterinburg/firm/70000001028883133/tab/reviews" target="_blank" rel="noopener" style="color:var(--blue-700);font-weight:600">2ГИС</a>, 106 оценок. Здесь свежие отзывы оттуда и&nbsp;старые с&nbsp;нашего прежнего сайта. Ещё отзывы на&nbsp;<a href="https://yandex.ru/maps/org/severny_most/1118506773/reviews/" target="_blank" rel="noopener" style="color:var(--blue-700);font-weight:600">Яндекс Картах</a>.</p>
     </div>
     <div class="o-grid"></div>
     <button type="button" class="o-more button-sm glass rv" aria-expanded="false"></button>
@@ -666,6 +689,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
       <details class="f-item glass rv-g" name="faq"><summary class="title-2">Берёте технику после воды или удара?</summary><p class="body-3">Принимаем технику с любыми дефектами: после попадания влаги, короткого замыкания, механических повреждений и программных сбоев.</p></details>
       <details class="f-item glass rv-g" name="faq"><summary class="title-2">Как быстро сделаете ремонт?</summary><p class="body-3">Срок называем при подаче заявки и выполняем в назначенный день. Точный срок зависит от неисправности и наличия деталей.</p></details>
       <details class="f-item glass rv-g" name="faq"><summary class="title-2">Работаете с организациями?</summary><p class="body-3">Да. Принимаем заявки от частных лиц и организаций.</p></details>
+      <details class="f-item glass rv-g" name="faq"><summary class="title-2">Есть партнёрская программа?</summary><p class="body-3">Да, для сервисных центров, мастерских и&nbsp;частных мастеров. Партнёрский прайс на&nbsp;30% ниже. Цену для своего клиента вы назначаете сами. Звоните <a href="tel:+79022671120">+7 902 267 11 20</a> или пишите на&nbsp;<a href="mailto:it-smost@mail.ru">it-smost@mail.ru</a>.</p></details>
       <details class="f-item glass rv-g" name="faq"><summary class="title-2">Цены в списке окончательные?</summary><p class="body-3">Нет, это ориентир. Точную сумму мастер называет после диагностики, и ремонт начинается только с вашего согласия.</p></details>
     </div>
   </div>
@@ -870,7 +894,7 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
     e.target.querySelectorAll('.rv,.rv-g').forEach((el,i)=>el.style.setProperty('--d',(i*90)+'ms'));
     e.target.classList.add('in'); io.unobserve(e.target); }),{rootMargin:'0px 0px -15% 0px'});
-  io.observe($('.remont')); io.observe($('.ceny')); io.observe($('.otz')); io.observe($('.faq')); io.observe($('.kont'));
+  io.observe($('.why')); io.observe($('.remont')); io.observe($('.ceny')); io.observe($('.otz')); io.observe($('.faq')); io.observe($('.kont'));
 
   /* «Наши работы» (works.js): пока список пуст, пункт меню и подборка скрыты */
   if(window.WORKS&&WORKS.length){
@@ -886,7 +910,18 @@ body.fabopen .fabmenu{opacity:1;transform:none;visibility:visible;transition:opa
     ['Максим Калинин','2026-07','Крутые ребята! Ноут подчинили за 1 день. Наушники прямо при мне. Рекомендую.'],
     ['Алексей П.','2025-02','Обращаюсь не первый раз в этот сервисный центр, всегда все чётко выполняют, доверять можно на все 100%!!!'],
     ['K S','2025-01','Замечательное место в котором трудятся прекрасные люди. Множество раз обращался и каждый раз все на высшем уровне. Рекомендую.'],
-    ['Илья Свердлов','2024-11','Благодарю «Северный мост» за быструю и качественную работу! Вернули к жизни ноутбук всего за один день, а ведь уже думал покупать новый. Однозначно рекомендую']
+    ['Илья Свердлов','2024-11','Благодарю «Северный мост» за быструю и качественную работу! Вернули к жизни ноутбук всего за один день, а ведь уже думал покупать новый. Однозначно рекомендую'],
+    /* старые отзывы с прежнего сайта (Стас 20.12: оставляем); три про бесплатного курьера убраны, сейчас курьер 500 ₽ */
+    ['Татьяна','2019-11','Обращались с ремонтом принтера. Всё супер, общительные вежливые сотрудники! Всё объяснили, рассказали. Сделано было всё в кратчайшие сроки. Нареканий нет! Рекомендую всем!!'],
+    ['Дмитрий','2019-06','Качественно, быстро и не дорого. Огромное спасибо. Всем рекомендую'],
+    ['Антон','2019-05','Залил свой ноутбук жидкостью. 1.5 года на издыхании работал. Клавиатура перестала работать, материнская плата подверглась коррозии. Долго выбирал в какой сервис отнести на ремонт. Доверился оценке и отзывам уже пользовавшихся людей. И не зря. Сдал ноутбук'],
+    ['Евгений','2018-10','Огромное спасибо за ремонт телефона Самсунг. Мастер был очень хорошим специалистом. Быстро нашёл причину поломки и исправил. Понравилось человеческое отношение к клиентам. Большое вам спасибо!'],
+    ['Элина','2017-09','Спасибо коллективу Северного Моста за реанимированный любимый ноутбук! Особая благодарность Семену за профессионализм и терпение при общении с клиентами! ))'],
+    ['Дмитрий Борман','2017-08','Спасибо за отлично сделанную работу. Доволен результатом ремонта. Мой ноутбук обрёл вторую жизнь после ремонта. Всё на высшем уровне, спасибо ребята, так держать'],
+    ['Алла','2017-01','Заменили разъём на электронной книге, я очень довольна! Всё работает, а самое главное цена ремонта совпадает с той, что говорит оператор по телефону. Спасибо Вам.'],
+    ['Андрей','2017-01','Хочу выразить благодарность сервисному центру. Чистил ноут, до этого чистил у них же. Сделали быстро, курьер привёз на дом. Хотя мог бы и подождать на месте, но у ребят завал. И это хорошо. Значит, есть работа. Всем рекомендую. Недорого и качественно. Спасибо Семену. Как понимаю, руководителю. Процветания вашей фирме. Буду обращаться ещё, и Вас рекомендовать.'],
+    ['Игорь Килин','2016-11','Ребята молодцы! Качество работ на высшем уровне! Чинил у них свой ноутбук после неудачной попытки ремонта в другом сервисе. Дополнительных услуг не навязывали, рекомендации по дальнейшему использованию получил. Только вот находятся от моего дома далеко, желаю вам перебраться в центр или ближе к метро.'],
+    ['Сергей','2016-10','Вернули мой телефон к жизни меньше чем за один день. Утром курьер забрал в ремонт, вечером вернули так же курьером. Спасибо ребята! Всё чётко сделали и ещё скидку на будущее пообещали, хотя и так цена понравилась']
   ];
   const og=$('.o-grid'), oBtn=$('.o-more'), OSHOW=6;
   og.innerHTML=OTZ.map(([n,d,t],i)=>{ const [y,m]=d.split('-'), mo=new Date(+y,m-1,1).toLocaleDateString('ru',{month:'long'});
